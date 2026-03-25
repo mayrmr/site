@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_text_simple_texts",
+  "info": {
+    "displayName": "Simple Text",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "content": {
+      "type": "customField",
+      "options": {
+        "output": "HTML",
+        "preset": "rich"
+      },
+      "customField": "plugin::ckeditor.CKEditor",
+      "required": true
+    }
+  }
+}

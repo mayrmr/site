@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_general_title_and_bold_subtitles",
+  "info": {
+    "displayName": "Title And Bold Subtitle",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": false
+    },
+    "subtitle": {
+      "type": "customField",
+      "options": {
+        "output": "html"
+      },
+      "required": false,
+      "customField": "plugin::bold-title-editor.title"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "collectionName": "components_text_text_with_checklists",
+  "info": {
+    "displayName": "Text With Checklist"
+  },
+  "options": {},
+  "attributes": {
+    "header": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.title-and-subtitle",
+      "required": true
+    },
+    "text": {
+      "type": "customField",
+      "options": {
+        "output": "HTML",
+        "preset": "rich"
+      },
+      "required": true,
+      "customField": "plugin::ckeditor.CKEditor"
+    },
+    "checklist": {
+      "type": "component",
+      "repeatable": true,
+      "component": "general.title-and-bold-subtitle"
+    },
+    "theme": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.theme",
+      "required": false
+    }
+  }
+}

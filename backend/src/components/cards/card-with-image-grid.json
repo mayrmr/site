@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_cards_card_with_image_grids",
+  "info": {
+    "displayName": "Card With Image Grid"
+  },
+  "options": {},
+  "attributes": {
+    "header": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.title-and-bold-subtitle",
+      "required": true
+    },
+    "columns": {
+      "type": "integer",
+      "required": true,
+      "max": 4,
+      "min": 1
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "cards.card-with-image",
+      "required": true
+    },
+    "theme": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.theme",
+      "required": false
+    }
+  }
+}

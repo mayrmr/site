@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_banners_centered_banner_with_links",
+  "info": {
+    "displayName": "Centered Banner With Links",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "links": {
+      "type": "component",
+      "repeatable": true,
+      "component": "general.link"
+    },
+    "images": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.mobile-and-desktop-images",
+      "required": true
+    },
+    "content": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.title-and-bold-subtitle",
+      "required": true
+    }
+  }
+}

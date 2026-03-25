@@ -1,0 +1,13 @@
+.image {
+  @media (min-width: 1001px) {
+    &[data-type='mobile'] {
+      display: none;
+    }
+  }
+
+  @media (max-width: 1000px) {
+    &[data-type='desktop'] {
+      display: none;
+    }
+  }
+}

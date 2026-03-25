@@ -1,0 +1,2149 @@
+"""
+The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf).
+"""
+scalar JSON
+
+"""
+A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar.
+"""
+scalar DateTime
+
+"""
+A date string, such as 2007-12-03, compliant with the `full-date` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar.
+"""
+scalar Date
+
+"""The `Upload` scalar type represents a file upload."""
+scalar Upload
+
+type Error {
+  code: String!
+  message: String
+}
+
+type Pagination {
+  total: Int!
+  page: Int!
+  pageSize: Int!
+  pageCount: Int!
+}
+
+type ResponseCollectionMeta {
+  pagination: Pagination!
+}
+
+enum PublicationState {
+  LIVE
+  PREVIEW
+}
+
+input IDFilterInput {
+  and: [ID]
+  or: [ID]
+  not: IDFilterInput
+  eq: ID
+  eqi: ID
+  ne: ID
+  nei: ID
+  startsWith: ID
+  endsWith: ID
+  contains: ID
+  notContains: ID
+  containsi: ID
+  notContainsi: ID
+  gt: ID
+  gte: ID
+  lt: ID
+  lte: ID
+  null: Boolean
+  notNull: Boolean
+  in: [ID]
+  notIn: [ID]
+  between: [ID]
+}
+
+input BooleanFilterInput {
+  and: [Boolean]
+  or: [Boolean]
+  not: BooleanFilterInput
+  eq: Boolean
+  eqi: Boolean
+  ne: Boolean
+  nei: Boolean
+  startsWith: Boolean
+  endsWith: Boolean
+  contains: Boolean
+  notContains: Boolean
+  containsi: Boolean
+  notContainsi: Boolean
+  gt: Boolean
+  gte: Boolean
+  lt: Boolean
+  lte: Boolean
+  null: Boolean
+  notNull: Boolean
+  in: [Boolean]
+  notIn: [Boolean]
+  between: [Boolean]
+}
+
+input StringFilterInput {
+  and: [String]
+  or: [String]
+  not: StringFilterInput
+  eq: String
+  eqi: String
+  ne: String
+  nei: String
+  startsWith: String
+  endsWith: String
+  contains: String
+  notContains: String
+  containsi: String
+  notContainsi: String
+  gt: String
+  gte: String
+  lt: String
+  lte: String
+  null: Boolean
+  notNull: Boolean
+  in: [String]
+  notIn: [String]
+  between: [String]
+}
+
+input IntFilterInput {
+  and: [Int]
+  or: [Int]
+  not: IntFilterInput
+  eq: Int
+  eqi: Int
+  ne: Int
+  nei: Int
+  startsWith: Int
+  endsWith: Int
+  contains: Int
+  notContains: Int
+  containsi: Int
+  notContainsi: Int
+  gt: Int
+  gte: Int
+  lt: Int
+  lte: Int
+  null: Boolean
+  notNull: Boolean
+  in: [Int]
+  notIn: [Int]
+  between: [Int]
+}
+
+input FloatFilterInput {
+  and: [Float]
+  or: [Float]
+  not: FloatFilterInput
+  eq: Float
+  eqi: Float
+  ne: Float
+  nei: Float
+  startsWith: Float
+  endsWith: Float
+  contains: Float
+  notContains: Float
+  containsi: Float
+  notContainsi: Float
+  gt: Float
+  gte: Float
+  lt: Float
+  lte: Float
+  null: Boolean
+  notNull: Boolean
+  in: [Float]
+  notIn: [Float]
+  between: [Float]
+}
+
+input DateFilterInput {
+  and: [Date]
+  or: [Date]
+  not: DateFilterInput
+  eq: Date
+  eqi: Date
+  ne: Date
+  nei: Date
+  startsWith: Date
+  endsWith: Date
+  contains: Date
+  notContains: Date
+  containsi: Date
+  notContainsi: Date
+  gt: Date
+  gte: Date
+  lt: Date
+  lte: Date
+  null: Boolean
+  notNull: Boolean
+  in: [Date]
+  notIn: [Date]
+  between: [Date]
+}
+
+input DateTimeFilterInput {
+  and: [DateTime]
+  or: [DateTime]
+  not: DateTimeFilterInput
+  eq: DateTime
+  eqi: DateTime
+  ne: DateTime
+  nei: DateTime
+  startsWith: DateTime
+  endsWith: DateTime
+  contains: DateTime
+  notContains: DateTime
+  containsi: DateTime
+  notContainsi: DateTime
+  gt: DateTime
+  gte: DateTime
+  lt: DateTime
+  lte: DateTime
+  null: Boolean
+  notNull: Boolean
+  in: [DateTime]
+  notIn: [DateTime]
+  between: [DateTime]
+}
+
+input JSONFilterInput {
+  and: [JSON]
+  or: [JSON]
+  not: JSONFilterInput
+  eq: JSON
+  eqi: JSON
+  ne: JSON
+  nei: JSON
+  startsWith: JSON
+  endsWith: JSON
+  contains: JSON
+  notContains: JSON
+  containsi: JSON
+  notContainsi: JSON
+  gt: JSON
+  gte: JSON
+  lt: JSON
+  lte: JSON
+  null: Boolean
+  notNull: Boolean
+  in: [JSON]
+  notIn: [JSON]
+  between: [JSON]
+}
+
+type ComponentTextTextWithTableAndLink {
+  id: ID!
+  title: String!
+  table: ComponentTableTable!
+  footer: String!
+  link: ComponentGeneralLink!
+}
+
+type ComponentTextTextWithTableAndCards {
+  id: ID!
+  header: ComponentGeneralTitleAndSubtitle!
+  text: String!
+  cards(filters: ComponentCardsCardWithButtonFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentCardsCardWithButton]!
+  tableTitle: String!
+  table: ComponentTableTable!
+  footer: String
+}
+
+type ComponentTextTextWithSteps {
+  id: ID!
+  header: ComponentGeneralTitleAndSubtitle!
+  steps(filters: ComponentGeneralTitleAndBoldSubtitleFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentGeneralTitleAndBoldSubtitle]!
+  button: ComponentGeneralLink
+  text: String!
+}
+
+type ComponentTextTextWithImage {
+  id: ID!
+  image: UploadFileEntityResponse!
+  whatsApp: String
+  whatsAppLabel: String
+  header: ComponentGeneralTitleAndSubtitle!
+  text: String!
+  theme: ComponentGeneralTheme
+}
+
+type ComponentTextTextWithComposedImage {
+  id: ID!
+  mainImage: UploadFileEntityResponse!
+  secondaryImage: UploadFileEntityResponse!
+  header: ComponentGeneralTitleAndSubtitle!
+  text: String!
+  theme: ComponentGeneralTheme
+}
+
+type ComponentTextTextWithChecklist {
+  id: ID!
+  header: ComponentGeneralTitleAndSubtitle!
+  text: String!
+  checklist(filters: ComponentGeneralTitleAndBoldSubtitleFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentGeneralTitleAndBoldSubtitle]
+  theme: ComponentGeneralTheme
+}
+
+type ComponentTextTextWithCards {
+  id: ID!
+  header: ComponentGeneralTitleAndSubtitle!
+  text: String!
+  cards(filters: ComponentCardsCardWithButtonFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentCardsCardWithButton]!
+}
+
+type ComponentTextSimpleText {
+  id: ID!
+  content: String!
+}
+
+type ComponentTextImageAndChecklist {
+  id: ID!
+  title: String!
+  image: UploadFileEntityResponse!
+  columns: Int!
+  list(filters: ComponentGeneralBoldTextFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentGeneralBoldText]!
+}
+
+type ComponentTextDarkTextWithSteps {
+  id: ID!
+  columns(filters: ComponentTextDarkTextWithStepsColumnFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentTextDarkTextWithStepsColumn]!
+  header: ComponentGeneralTitleAndSubtitle!
+}
+
+input ComponentTextDarkTextWithStepsColumnFiltersInput {
+  title: StringFilterInput
+  text: StringFilterInput
+  steps: ComponentGeneralTitleAndBoldSubtitleFiltersInput
+  and: [ComponentTextDarkTextWithStepsColumnFiltersInput]
+  or: [ComponentTextDarkTextWithStepsColumnFiltersInput]
+  not: ComponentTextDarkTextWithStepsColumnFiltersInput
+}
+
+type ComponentTextDarkTextWithStepsColumn {
+  id: ID!
+  title: String!
+  text: String!
+  steps(filters: ComponentGeneralTitleAndBoldSubtitleFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentGeneralTitleAndBoldSubtitle]!
+}
+
+type ComponentTextDarkTextWithImage {
+  id: ID!
+  title: String!
+  text: String!
+  image: UploadFileEntityResponse!
+}
+
+type ComponentTextDarkTextWithButton {
+  id: ID!
+  button: ComponentGeneralLink
+  header: ComponentGeneralTitleAndSubtitle!
+  text: String!
+}
+
+type ComponentTextCenteredTextWithLink {
+  id: ID!
+  header: ComponentGeneralTitleAndSubtitle!
+  text: String!
+  link: ComponentGeneralLink
+  theme: ComponentGeneralTheme
+}
+
+type ComponentTableTable {
+  id: ID!
+  columns(filters: ComponentTableTableColumnFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentTableTableColumn]!
+}
+
+input ComponentTableTableColumnFiltersInput {
+  cells: ComponentTableTableCellFiltersInput
+  and: [ComponentTableTableColumnFiltersInput]
+  or: [ComponentTableTableColumnFiltersInput]
+  not: ComponentTableTableColumnFiltersInput
+}
+
+type ComponentTableTableColumn {
+  id: ID!
+  cells(filters: ComponentTableTableCellFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentTableTableCell]!
+}
+
+input ComponentTableTableCellFiltersInput {
+  value: StringFilterInput
+  checkIcon: BooleanFilterInput
+  and: [ComponentTableTableCellFiltersInput]
+  or: [ComponentTableTableCellFiltersInput]
+  not: ComponentTableTableCellFiltersInput
+}
+
+type ComponentTableTableCell {
+  id: ID!
+  value: String!
+  checkIcon: Boolean!
+}
+
+type ComponentPostPostGrid {
+  id: ID!
+  items(filters: ComponentPostPostGridItemFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentPostPostGridItem]!
+}
+
+input ComponentPostPostGridItemFiltersInput {
+  columns: IntFilterInput
+  post: PostFiltersInput
+  and: [ComponentPostPostGridItemFiltersInput]
+  or: [ComponentPostPostGridItemFiltersInput]
+  not: ComponentPostPostGridItemFiltersInput
+}
+
+type ComponentPostPostGridItem {
+  id: ID!
+  columns: Int!
+  post: PostEntityResponse
+}
+
+type ComponentPostFeaturedPosts {
+  id: ID!
+  mainPost: PostEntityResponse
+  featuredPosts(filters: PostFiltersInput, pagination: PaginationArg = {}, sort: [String] = [], publicationState: PublicationState = LIVE): PostRelationResponseCollection
+}
+
+type ComponentPostDarkPostGrid {
+  id: ID!
+  items(filters: ComponentPostPostGridItemFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentPostPostGridItem]!
+  header: ComponentGeneralTitleAndSubtitle!
+}
+
+type ComponentMapMap {
+  id: ID!
+  title: String!
+  states(filters: ComponentMapMapStateFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentMapMapState]
+  numbers(filters: ComponentGeneralTitleAndSubtitleFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentGeneralTitleAndSubtitle]!
+}
+
+enum ENUM_COMPONENTMAPMAPSTATE_STATE {
+  AC
+  AL
+  AM
+  AP
+  BA
+  CE
+  ES
+  GO
+  MA
+  MG
+  MS
+  MT
+  PA
+  PB
+  PE
+  PI
+  PR
+  RJ
+  RN
+  RO
+  RR
+  RS
+  SC
+  SE
+  SP
+  TO
+}
+
+input ComponentMapMapStateFiltersInput {
+  state: StringFilterInput
+  text: StringFilterInput
+  and: [ComponentMapMapStateFiltersInput]
+  or: [ComponentMapMapStateFiltersInput]
+  not: ComponentMapMapStateFiltersInput
+}
+
+type ComponentMapMapState {
+  id: ID!
+  state: ENUM_COMPONENTMAPMAPSTATE_STATE!
+  text: String!
+}
+
+input ComponentGeneralTitleAndSubtitleFiltersInput {
+  title: StringFilterInput
+  subtitle: StringFilterInput
+  and: [ComponentGeneralTitleAndSubtitleFiltersInput]
+  or: [ComponentGeneralTitleAndSubtitleFiltersInput]
+  not: ComponentGeneralTitleAndSubtitleFiltersInput
+}
+
+input ComponentGeneralTitleAndSubtitleInput {
+  id: ID
+  title: String
+  subtitle: String
+}
+
+type ComponentGeneralTitleAndSubtitle {
+  id: ID!
+  title: String
+  subtitle: String
+}
+
+input ComponentGeneralTitleAndBoldSubtitleFiltersInput {
+  title: StringFilterInput
+  subtitle: StringFilterInput
+  and: [ComponentGeneralTitleAndBoldSubtitleFiltersInput]
+  or: [ComponentGeneralTitleAndBoldSubtitleFiltersInput]
+  not: ComponentGeneralTitleAndBoldSubtitleFiltersInput
+}
+
+input ComponentGeneralTitleAndBoldSubtitleInput {
+  id: ID
+  title: String
+  subtitle: String
+}
+
+type ComponentGeneralTitleAndBoldSubtitle {
+  id: ID!
+  title: String
+  subtitle: String
+}
+
+enum ENUM_COMPONENTGENERALTHEME_BACKGROUND {
+  Branco
+  Cinza
+  Escuro
+}
+
+type ComponentGeneralTheme {
+  id: ID!
+  background: ENUM_COMPONENTGENERALTHEME_BACKGROUND
+}
+
+input ComponentGeneralTextFiltersInput {
+  label: StringFilterInput
+  and: [ComponentGeneralTextFiltersInput]
+  or: [ComponentGeneralTextFiltersInput]
+  not: ComponentGeneralTextFiltersInput
+}
+
+input ComponentGeneralTextInput {
+  id: ID
+  label: String
+}
+
+type ComponentGeneralText {
+  id: ID!
+  label: String!
+}
+
+input ComponentGeneralStructureFiltersInput {
+  seoTitle: StringFilterInput
+  seoDescription: StringFilterInput
+  whatsApp: StringFilterInput
+  and: [ComponentGeneralStructureFiltersInput]
+  or: [ComponentGeneralStructureFiltersInput]
+  not: ComponentGeneralStructureFiltersInput
+}
+
+input ComponentGeneralStructureInput {
+  id: ID
+  seoTitle: String
+  seoDescription: String
+  whatsApp: String
+  ogImage: ID
+}
+
+type ComponentGeneralStructure {
+  id: ID!
+  seoTitle: String!
+  seoDescription: String!
+  whatsApp: String
+  ogImage: UploadFileEntityResponse
+}
+
+type ComponentGeneralRatings {
+  id: ID!
+  ratings(filters: RatingFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): RatingRelationResponseCollection
+  text: String!
+  header: ComponentGeneralTitleAndSubtitle!
+}
+
+type ComponentGeneralMobileAndDesktopImages {
+  id: ID!
+  mobile: UploadFileEntityResponse!
+  desktop: UploadFileEntityResponse!
+}
+
+type ComponentGeneralLogos {
+  id: ID!
+  items(filters: LogoFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): LogoRelationResponseCollection
+}
+
+input ComponentGeneralLinkFiltersInput {
+  label: StringFilterInput
+  url: StringFilterInput
+  and: [ComponentGeneralLinkFiltersInput]
+  or: [ComponentGeneralLinkFiltersInput]
+  not: ComponentGeneralLinkFiltersInput
+}
+
+input ComponentGeneralLinkInput {
+  id: ID
+  label: String
+  url: String
+}
+
+type ComponentGeneralLink {
+  id: ID!
+  label: String!
+  url: String!
+}
+
+type ComponentGeneralLinkWithImage {
+  id: ID!
+  label: String!
+  url: String!
+  image: UploadFileEntityResponse!
+}
+
+type ComponentGeneralFaq {
+  id: ID!
+  faqs(filters: FaqFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): FaqRelationResponseCollection
+  text: String!
+  header: ComponentGeneralTitleAndSubtitle!
+}
+
+type ComponentGeneralEmployees {
+  id: ID!
+  header: ComponentGeneralTitleAndSubtitle!
+  featuredEmployees(filters: EmployeeFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): EmployeeRelationResponseCollection
+  employees(filters: EmployeeFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): EmployeeRelationResponseCollection
+}
+
+input ComponentGeneralCustomLinkFiltersInput {
+  label: StringFilterInput
+  title: StringFilterInput
+  url: StringFilterInput
+  and: [ComponentGeneralCustomLinkFiltersInput]
+  or: [ComponentGeneralCustomLinkFiltersInput]
+  not: ComponentGeneralCustomLinkFiltersInput
+}
+
+type ComponentGeneralCustomLink {
+  id: ID!
+  icon: UploadFileEntityResponse!
+  label: String!
+  title: String!
+  url: String!
+}
+
+type ComponentGeneralCourseGrid {
+  id: ID!
+  items(filters: CourseFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): CourseRelationResponseCollection
+}
+
+type ComponentGeneralContact {
+  id: ID!
+  whatsApp: String
+  phone: String
+  email: String
+  officeHours: String
+  header: ComponentGeneralTitleAndBoldSubtitle!
+  form: FormEntityResponse
+}
+
+type ComponentGeneralBooks {
+  id: ID!
+  header: ComponentGeneralTitleAndBoldSubtitle!
+  items(filters: BookFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): BookRelationResponseCollection
+}
+
+input ComponentGeneralBoldTextFiltersInput {
+  label: StringFilterInput
+  and: [ComponentGeneralBoldTextFiltersInput]
+  or: [ComponentGeneralBoldTextFiltersInput]
+  not: ComponentGeneralBoldTextFiltersInput
+}
+
+type ComponentGeneralBoldText {
+  id: ID!
+  label: String!
+}
+
+type ComponentFormGenericForm {
+  id: ID!
+  header: ComponentGeneralTitleAndBoldSubtitle!
+  form: FormEntityResponse
+}
+
+type ComponentFormFormText {
+  id: ID!
+  label: String!
+  placeholder: String!
+  name: String!
+  required: Boolean!
+}
+
+enum ENUM_COMPONENTFORMFORMSELECT_SIZE {
+  Linha_inteira
+  Meia_linha
+}
+
+type ComponentFormFormSelect {
+  id: ID!
+  label: String!
+  placeholder: String!
+  name: String!
+  options: String!
+  size: ENUM_COMPONENTFORMFORMSELECT_SIZE!
+  required: Boolean!
+}
+
+enum ENUM_COMPONENTFORMFORMINPUT_SIZE {
+  Linha_inteira
+  Meia_linha
+}
+
+type ComponentFormFormInput {
+  id: ID!
+  label: String!
+  placeholder: String!
+  name: String!
+  size: ENUM_COMPONENTFORMFORMINPUT_SIZE!
+  required: Boolean!
+}
+
+enum ENUM_COMPONENTFORMFORMFILE_TYPE {
+  PDF
+  Imagem
+}
+
+type ComponentFormFormFile {
+  id: ID!
+  label: String!
+  placeholder: String!
+  name: String!
+  type: ENUM_COMPONENTFORMFORMFILE_TYPE
+  required: Boolean!
+}
+
+input ComponentFormEmbeddedFormFiltersInput {
+  header: ComponentGeneralTitleAndBoldSubtitleFiltersInput
+  form: EmbeddedFormFiltersInput
+  and: [ComponentFormEmbeddedFormFiltersInput]
+  or: [ComponentFormEmbeddedFormFiltersInput]
+  not: ComponentFormEmbeddedFormFiltersInput
+}
+
+input ComponentFormEmbeddedFormInput {
+  id: ID
+  header: ComponentGeneralTitleAndBoldSubtitleInput
+  form: ID
+}
+
+type ComponentFormEmbeddedForm {
+  id: ID!
+  header: ComponentGeneralTitleAndBoldSubtitle
+  form: EmbeddedFormEntityResponse
+}
+
+input ComponentCardsCardWithImageFiltersInput {
+  link: ComponentGeneralLinkFiltersInput
+  and: [ComponentCardsCardWithImageFiltersInput]
+  or: [ComponentCardsCardWithImageFiltersInput]
+  not: ComponentCardsCardWithImageFiltersInput
+}
+
+type ComponentCardsCardWithImage {
+  id: ID!
+  link: ComponentGeneralLink!
+  image: UploadFileEntityResponse!
+}
+
+type ComponentCardsCardWithImageGrid {
+  id: ID!
+  header: ComponentGeneralTitleAndBoldSubtitle!
+  columns: Int!
+  items(filters: ComponentCardsCardWithImageFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentCardsCardWithImage]!
+  theme: ComponentGeneralTheme
+}
+
+input ComponentCardsCardWithIconFiltersInput {
+  title: StringFilterInput
+  text: StringFilterInput
+  link: ComponentGeneralLinkFiltersInput
+  and: [ComponentCardsCardWithIconFiltersInput]
+  or: [ComponentCardsCardWithIconFiltersInput]
+  not: ComponentCardsCardWithIconFiltersInput
+}
+
+type ComponentCardsCardWithIcon {
+  id: ID!
+  title: String!
+  text: String!
+  link: ComponentGeneralLink
+  icon: UploadFileEntityResponse!
+}
+
+type ComponentCardsCardWithIconGrid {
+  id: ID!
+  columns: Int!
+  items(filters: ComponentCardsCardWithIconFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentCardsCardWithIcon]!
+  theme: ComponentGeneralTheme
+}
+
+input ComponentCardsCardWithButtonFiltersInput {
+  title: StringFilterInput
+  text: StringFilterInput
+  button: ComponentGeneralLinkFiltersInput
+  feature: StringFilterInput
+  and: [ComponentCardsCardWithButtonFiltersInput]
+  or: [ComponentCardsCardWithButtonFiltersInput]
+  not: ComponentCardsCardWithButtonFiltersInput
+}
+
+type ComponentCardsCardWithButton {
+  id: ID!
+  title: String!
+  text: String!
+  button: ComponentGeneralLink!
+  feature: String
+}
+
+type ComponentBannersCenteredBannerWithLinks {
+  id: ID!
+  links(filters: ComponentGeneralLinkFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentGeneralLink]
+  images: ComponentGeneralMobileAndDesktopImages!
+  content: ComponentGeneralTitleAndBoldSubtitle!
+}
+
+type ComponentBannersBannerWithLinks {
+  id: ID!
+  links(filters: ComponentGeneralLinkFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentGeneralLink]
+  images: ComponentGeneralMobileAndDesktopImages!
+  content: ComponentGeneralTitleAndSubtitle!
+}
+
+type ComponentBannersBannerWithCustomLinks {
+  id: ID!
+  links(filters: ComponentGeneralCustomLinkFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentGeneralCustomLink]
+  content: ComponentGeneralTitleAndSubtitle!
+}
+
+input UploadFileFiltersInput {
+  id: IDFilterInput
+  name: StringFilterInput
+  alternativeText: StringFilterInput
+  caption: StringFilterInput
+  width: IntFilterInput
+  height: IntFilterInput
+  formats: JSONFilterInput
+  hash: StringFilterInput
+  ext: StringFilterInput
+  mime: StringFilterInput
+  size: FloatFilterInput
+  url: StringFilterInput
+  previewUrl: StringFilterInput
+  provider: StringFilterInput
+  provider_metadata: JSONFilterInput
+  folder: UploadFolderFiltersInput
+  folderPath: StringFilterInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  and: [UploadFileFiltersInput]
+  or: [UploadFileFiltersInput]
+  not: UploadFileFiltersInput
+}
+
+input UploadFileInput {
+  name: String
+  alternativeText: String
+  caption: String
+  width: Int
+  height: Int
+  formats: JSON
+  hash: String
+  ext: String
+  mime: String
+  size: Float
+  url: String
+  previewUrl: String
+  provider: String
+  provider_metadata: JSON
+  folder: ID
+  folderPath: String
+}
+
+type UploadFile {
+  name: String!
+  alternativeText: String
+  caption: String
+  width: Int
+  height: Int
+  formats: JSON
+  hash: String!
+  ext: String
+  mime: String!
+  size: Float!
+  url: String!
+  previewUrl: String
+  provider: String!
+  provider_metadata: JSON
+  related: [GenericMorph]
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type UploadFileEntity {
+  id: ID
+  attributes: UploadFile
+}
+
+type UploadFileEntityResponse {
+  data: UploadFileEntity
+}
+
+type UploadFileEntityResponseCollection {
+  data: [UploadFileEntity!]!
+  meta: ResponseCollectionMeta!
+}
+
+type UploadFileRelationResponseCollection {
+  data: [UploadFileEntity!]!
+}
+
+input UploadFolderFiltersInput {
+  id: IDFilterInput
+  name: StringFilterInput
+  pathId: IntFilterInput
+  parent: UploadFolderFiltersInput
+  children: UploadFolderFiltersInput
+  files: UploadFileFiltersInput
+  path: StringFilterInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  and: [UploadFolderFiltersInput]
+  or: [UploadFolderFiltersInput]
+  not: UploadFolderFiltersInput
+}
+
+input UploadFolderInput {
+  name: String
+  pathId: Int
+  parent: ID
+  children: [ID]
+  files: [ID]
+  path: String
+}
+
+type UploadFolder {
+  name: String!
+  pathId: Int!
+  parent: UploadFolderEntityResponse
+  children(filters: UploadFolderFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UploadFolderRelationResponseCollection
+  files(filters: UploadFileFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UploadFileRelationResponseCollection
+  path: String!
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type UploadFolderEntity {
+  id: ID
+  attributes: UploadFolder
+}
+
+type UploadFolderEntityResponse {
+  data: UploadFolderEntity
+}
+
+type UploadFolderEntityResponseCollection {
+  data: [UploadFolderEntity!]!
+  meta: ResponseCollectionMeta!
+}
+
+type UploadFolderRelationResponseCollection {
+  data: [UploadFolderEntity!]!
+}
+
+input I18NLocaleFiltersInput {
+  id: IDFilterInput
+  name: StringFilterInput
+  code: StringFilterInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  and: [I18NLocaleFiltersInput]
+  or: [I18NLocaleFiltersInput]
+  not: I18NLocaleFiltersInput
+}
+
+type I18NLocale {
+  name: String
+  code: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type I18NLocaleEntity {
+  id: ID
+  attributes: I18NLocale
+}
+
+type I18NLocaleEntityResponse {
+  data: I18NLocaleEntity
+}
+
+type I18NLocaleEntityResponseCollection {
+  data: [I18NLocaleEntity!]!
+  meta: ResponseCollectionMeta!
+}
+
+input UsersPermissionsPermissionFiltersInput {
+  id: IDFilterInput
+  action: StringFilterInput
+  role: UsersPermissionsRoleFiltersInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  and: [UsersPermissionsPermissionFiltersInput]
+  or: [UsersPermissionsPermissionFiltersInput]
+  not: UsersPermissionsPermissionFiltersInput
+}
+
+type UsersPermissionsPermission {
+  action: String!
+  role: UsersPermissionsRoleEntityResponse
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type UsersPermissionsPermissionEntity {
+  id: ID
+  attributes: UsersPermissionsPermission
+}
+
+type UsersPermissionsPermissionRelationResponseCollection {
+  data: [UsersPermissionsPermissionEntity!]!
+}
+
+input UsersPermissionsRoleFiltersInput {
+  id: IDFilterInput
+  name: StringFilterInput
+  description: StringFilterInput
+  type: StringFilterInput
+  permissions: UsersPermissionsPermissionFiltersInput
+  users: UsersPermissionsUserFiltersInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  and: [UsersPermissionsRoleFiltersInput]
+  or: [UsersPermissionsRoleFiltersInput]
+  not: UsersPermissionsRoleFiltersInput
+}
+
+input UsersPermissionsRoleInput {
+  name: String
+  description: String
+  type: String
+  permissions: [ID]
+  users: [ID]
+}
+
+type UsersPermissionsRole {
+  name: String!
+  description: String
+  type: String
+  permissions(filters: UsersPermissionsPermissionFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UsersPermissionsPermissionRelationResponseCollection
+  users(filters: UsersPermissionsUserFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UsersPermissionsUserRelationResponseCollection
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type UsersPermissionsRoleEntity {
+  id: ID
+  attributes: UsersPermissionsRole
+}
+
+type UsersPermissionsRoleEntityResponse {
+  data: UsersPermissionsRoleEntity
+}
+
+type UsersPermissionsRoleEntityResponseCollection {
+  data: [UsersPermissionsRoleEntity!]!
+  meta: ResponseCollectionMeta!
+}
+
+input UsersPermissionsUserFiltersInput {
+  id: IDFilterInput
+  username: StringFilterInput
+  email: StringFilterInput
+  provider: StringFilterInput
+  password: StringFilterInput
+  resetPasswordToken: StringFilterInput
+  confirmationToken: StringFilterInput
+  confirmed: BooleanFilterInput
+  blocked: BooleanFilterInput
+  role: UsersPermissionsRoleFiltersInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  and: [UsersPermissionsUserFiltersInput]
+  or: [UsersPermissionsUserFiltersInput]
+  not: UsersPermissionsUserFiltersInput
+}
+
+input UsersPermissionsUserInput {
+  username: String
+  email: String
+  provider: String
+  password: String
+  resetPasswordToken: String
+  confirmationToken: String
+  confirmed: Boolean
+  blocked: Boolean
+  role: ID
+}
+
+type UsersPermissionsUser {
+  username: String!
+  email: String!
+  provider: String
+  confirmed: Boolean
+  blocked: Boolean
+  role: UsersPermissionsRoleEntityResponse
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type UsersPermissionsUserEntity {
+  id: ID
+  attributes: UsersPermissionsUser
+}
+
+type UsersPermissionsUserEntityResponse {
+  data: UsersPermissionsUserEntity
+}
+
+type UsersPermissionsUserEntityResponseCollection {
+  data: [UsersPermissionsUserEntity!]!
+  meta: ResponseCollectionMeta!
+}
+
+type UsersPermissionsUserRelationResponseCollection {
+  data: [UsersPermissionsUserEntity!]!
+}
+
+input BookFiltersInput {
+  id: IDFilterInput
+  name: StringFilterInput
+  url: StringFilterInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  and: [BookFiltersInput]
+  or: [BookFiltersInput]
+  not: BookFiltersInput
+}
+
+input BookInput {
+  name: String
+  image: ID
+  url: String
+}
+
+type Book {
+  name: String!
+  image: UploadFileEntityResponse!
+  url: String!
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type BookEntity {
+  id: ID
+  attributes: Book
+}
+
+type BookEntityResponse {
+  data: BookEntity
+}
+
+type BookEntityResponseCollection {
+  data: [BookEntity!]!
+  meta: ResponseCollectionMeta!
+}
+
+type BookRelationResponseCollection {
+  data: [BookEntity!]!
+}
+
+enum ENUM_CANDIDATE_SENIORITYLEVEL {
+  Estagio
+  Assistente
+  Junior
+  Pleno
+  Senior
+  Diretor
+  Trainee
+}
+
+input CandidateFiltersInput {
+  id: IDFilterInput
+  experience: ComponentGeneralTextFiltersInput
+  education: ComponentGeneralTextFiltersInput
+  seeking: ComponentGeneralTextFiltersInput
+  location: StringFilterInput
+  gender: StringFilterInput
+  age: StringFilterInput
+  role: JSONFilterInput
+  remote: JSONFilterInput
+  seniorityLevel: StringFilterInput
+  move: BooleanFilterInput
+  whatsApp: StringFilterInput
+  code: StringFilterInput
+  about: StringFilterInput
+  profile: StringFilterInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  publishedAt: DateTimeFilterInput
+  and: [CandidateFiltersInput]
+  or: [CandidateFiltersInput]
+  not: CandidateFiltersInput
+}
+
+input CandidateInput {
+  experience: [ComponentGeneralTextInput]
+  education: [ComponentGeneralTextInput]
+  seeking: [ComponentGeneralTextInput]
+  location: String
+  gender: String
+  age: String
+  role: JSON
+  remote: JSON
+  seniorityLevel: ENUM_CANDIDATE_SENIORITYLEVEL
+  move: Boolean
+  whatsApp: String
+  code: String
+  about: String
+  profile: String
+  publishedAt: DateTime
+}
+
+type Candidate {
+  experience(filters: ComponentGeneralTextFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentGeneralText]
+  education(filters: ComponentGeneralTextFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentGeneralText]
+  seeking(filters: ComponentGeneralTextFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentGeneralText]!
+  location: String!
+  gender: String
+  age: String
+  role: JSON!
+  remote: JSON!
+  seniorityLevel: ENUM_CANDIDATE_SENIORITYLEVEL!
+  move: Boolean
+  whatsApp: String!
+  code: String!
+  about: String!
+  profile: String
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+type CandidateEntity {
+  id: ID
+  attributes: Candidate
+}
+
+type CandidateEntityResponse {
+  data: CandidateEntity
+}
+
+type CandidateEntityResponseCollection {
+  data: [CandidateEntity!]!
+  meta: ResponseCollectionMeta!
+}
+
+input ContactFiltersInput {
+  id: IDFilterInput
+  text: StringFilterInput
+  type: StringFilterInput
+  url: StringFilterInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  and: [ContactFiltersInput]
+  or: [ContactFiltersInput]
+  not: ContactFiltersInput
+}
+
+input ContactInput {
+  text: String
+  type: String
+  url: String
+}
+
+type Contact {
+  text: String!
+  type: String!
+  url: String!
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type ContactEntity {
+  id: ID
+  attributes: Contact
+}
+
+type ContactEntityResponse {
+  data: ContactEntity
+}
+
+type ContactEntityResponseCollection {
+  data: [ContactEntity!]!
+  meta: ResponseCollectionMeta!
+}
+
+enum ENUM_COURSE_TYPE {
+  Curso_gravado
+  Curso_ao_vivo
+}
+
+input CourseFiltersInput {
+  id: IDFilterInput
+  title: StringFilterInput
+  type: StringFilterInput
+  url: StringFilterInput
+  description: StringFilterInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  and: [CourseFiltersInput]
+  or: [CourseFiltersInput]
+  not: CourseFiltersInput
+}
+
+input CourseInput {
+  image: ID
+  title: String
+  type: ENUM_COURSE_TYPE
+  url: String
+  description: String
+}
+
+type Course {
+  image: UploadFileEntityResponse!
+  title: String!
+  type: ENUM_COURSE_TYPE!
+  url: String!
+  description: String!
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type CourseEntity {
+  id: ID
+  attributes: Course
+}
+
+type CourseEntityResponse {
+  data: CourseEntity
+}
+
+type CourseEntityResponseCollection {
+  data: [CourseEntity!]!
+  meta: ResponseCollectionMeta!
+}
+
+type CourseRelationResponseCollection {
+  data: [CourseEntity!]!
+}
+
+input EmbeddedFormFiltersInput {
+  id: IDFilterInput
+  code: StringFilterInput
+  name: StringFilterInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  and: [EmbeddedFormFiltersInput]
+  or: [EmbeddedFormFiltersInput]
+  not: EmbeddedFormFiltersInput
+}
+
+input EmbeddedFormInput {
+  code: String
+  name: String
+}
+
+type EmbeddedForm {
+  code: String
+  name: String!
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type EmbeddedFormEntity {
+  id: ID
+  attributes: EmbeddedForm
+}
+
+type EmbeddedFormEntityResponse {
+  data: EmbeddedFormEntity
+}
+
+type EmbeddedFormEntityResponseCollection {
+  data: [EmbeddedFormEntity!]!
+  meta: ResponseCollectionMeta!
+}
+
+input EmployeeFiltersInput {
+  id: IDFilterInput
+  name: StringFilterInput
+  role: StringFilterInput
+  phone: StringFilterInput
+  email: StringFilterInput
+  description: StringFilterInput
+  linkedin: StringFilterInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  and: [EmployeeFiltersInput]
+  or: [EmployeeFiltersInput]
+  not: EmployeeFiltersInput
+}
+
+input EmployeeInput {
+  image: ID
+  name: String
+  role: String
+  phone: String
+  email: String
+  description: String
+  linkedin: String
+}
+
+type Employee {
+  image: UploadFileEntityResponse!
+  name: String!
+  role: String!
+  phone: String
+  email: String
+  description: String!
+  linkedin: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type EmployeeEntity {
+  id: ID
+  attributes: Employee
+}
+
+type EmployeeEntityResponse {
+  data: EmployeeEntity
+}
+
+type EmployeeEntityResponseCollection {
+  data: [EmployeeEntity!]!
+  meta: ResponseCollectionMeta!
+}
+
+type EmployeeRelationResponseCollection {
+  data: [EmployeeEntity!]!
+}
+
+input FaqFiltersInput {
+  id: IDFilterInput
+  question: StringFilterInput
+  answer: StringFilterInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  and: [FaqFiltersInput]
+  or: [FaqFiltersInput]
+  not: FaqFiltersInput
+}
+
+input FaqInput {
+  question: String
+  answer: String
+}
+
+type Faq {
+  question: String!
+  answer: String!
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type FaqEntity {
+  id: ID
+  attributes: Faq
+}
+
+type FaqEntityResponse {
+  data: FaqEntity
+}
+
+type FaqEntityResponseCollection {
+  data: [FaqEntity!]!
+  meta: ResponseCollectionMeta!
+}
+
+type FaqRelationResponseCollection {
+  data: [FaqEntity!]!
+}
+
+input FooterInput {
+  links: [ComponentGeneralLinkInput]
+  contacts: [ComponentGeneralTextInput]
+  instagram: String
+  spotify: String
+  youtube: String
+  linkedin: String
+  officeHours: String
+  logo: ID
+  copyright: String
+  gdprLinks: [ComponentGeneralLinkInput]
+}
+
+type Footer {
+  links(filters: ComponentGeneralLinkFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentGeneralLink]!
+  contacts(filters: ComponentGeneralTextFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentGeneralText]!
+  instagram: String
+  spotify: String
+  youtube: String
+  linkedin: String
+  officeHours: String!
+  logo: UploadFileEntityResponse!
+  copyright: String!
+  gdprLinks(filters: ComponentGeneralLinkFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentGeneralLink]!
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type FooterEntity {
+  id: ID
+  attributes: Footer
+}
+
+type FooterEntityResponse {
+  data: FooterEntity
+}
+
+union FormFieldsDynamicZone = ComponentFormFormFile | ComponentFormFormInput | ComponentFormFormSelect | ComponentFormFormText | Error
+
+scalar FormFieldsDynamicZoneInput
+
+input FormFiltersInput {
+  id: IDFilterInput
+  type: StringFilterInput
+  emails: StringFilterInput
+  button: StringFilterInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  and: [FormFiltersInput]
+  or: [FormFiltersInput]
+  not: FormFiltersInput
+}
+
+input FormInput {
+  fields: [FormFieldsDynamicZoneInput!]
+  type: String
+  emails: String
+  button: String
+}
+
+type Form {
+  fields: [FormFieldsDynamicZone]!
+  type: String!
+  emails: String
+  button: String!
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type FormEntity {
+  id: ID
+  attributes: Form
+}
+
+type FormEntityResponse {
+  data: FormEntity
+}
+
+type FormEntityResponseCollection {
+  data: [FormEntity!]!
+  meta: ResponseCollectionMeta!
+}
+
+input JobFiltersInput {
+  id: IDFilterInput
+  title: StringFilterInput
+  benefits: ComponentGeneralTextFiltersInput
+  requirements: ComponentGeneralTextFiltersInput
+  salary: StringFilterInput
+  location: StringFilterInput
+  companyDescription: StringFilterInput
+  companyLocation: StringFilterInput
+  role: StringFilterInput
+  remote: JSONFilterInput
+  seniorityLevel: JSONFilterInput
+  contract: JSONFilterInput
+  email: StringFilterInput
+  code: StringFilterInput
+  details: StringFilterInput
+  description: StringFilterInput
+  embeddedForm: ComponentFormEmbeddedFormFiltersInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  publishedAt: DateTimeFilterInput
+  and: [JobFiltersInput]
+  or: [JobFiltersInput]
+  not: JobFiltersInput
+}
+
+input JobInput {
+  title: String
+  benefits: [ComponentGeneralTextInput]
+  requirements: [ComponentGeneralTextInput]
+  salary: String
+  location: String
+  companyDescription: String
+  companyLocation: String
+  role: String
+  remote: JSON
+  seniorityLevel: JSON
+  contract: JSON
+  email: String
+  code: String
+  details: String
+  description: String
+  embeddedForm: ComponentFormEmbeddedFormInput
+  publishedAt: DateTime
+}
+
+type Job {
+  title: String!
+  benefits(filters: ComponentGeneralTextFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentGeneralText]
+  requirements(filters: ComponentGeneralTextFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentGeneralText]
+  salary: String
+  location: String!
+  companyDescription: String
+  companyLocation: String
+  role: String!
+  remote: JSON!
+  seniorityLevel: JSON!
+  contract: JSON!
+  email: String
+  code: String!
+  details: String
+  description: String!
+  embeddedForm: ComponentFormEmbeddedForm
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+type JobEntity {
+  id: ID
+  attributes: Job
+}
+
+type JobEntityResponse {
+  data: JobEntity
+}
+
+type JobEntityResponseCollection {
+  data: [JobEntity!]!
+  meta: ResponseCollectionMeta!
+}
+
+input LogoFiltersInput {
+  id: IDFilterInput
+  label: StringFilterInput
+  url: StringFilterInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  and: [LogoFiltersInput]
+  or: [LogoFiltersInput]
+  not: LogoFiltersInput
+}
+
+input LogoInput {
+  label: String
+  url: String
+  image: ID
+}
+
+type Logo {
+  label: String!
+  url: String!
+  image: UploadFileEntityResponse!
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type LogoEntity {
+  id: ID
+  attributes: Logo
+}
+
+type LogoEntityResponse {
+  data: LogoEntity
+}
+
+type LogoEntityResponseCollection {
+  data: [LogoEntity!]!
+  meta: ResponseCollectionMeta!
+}
+
+type LogoRelationResponseCollection {
+  data: [LogoEntity!]!
+}
+
+input NavbarInput {
+  logo: ID
+  links: [ComponentGeneralLinkInput]
+  dropdownLabel: String
+  dropdownLinks: [ComponentGeneralLinkInput]
+}
+
+type Navbar {
+  logo: UploadFileEntityResponse!
+  links(filters: ComponentGeneralLinkFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentGeneralLink]
+  dropdownLabel: String!
+  dropdownLinks(filters: ComponentGeneralLinkFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): [ComponentGeneralLink]!
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type NavbarEntity {
+  id: ID
+  attributes: Navbar
+}
+
+type NavbarEntityResponse {
+  data: NavbarEntity
+}
+
+union PageSectionsDynamicZone = ComponentTextTextWithTableAndLink | ComponentTextTextWithTableAndCards | ComponentTextTextWithSteps | ComponentTextTextWithImage | ComponentTextImageAndChecklist | ComponentTextDarkTextWithSteps | ComponentTextDarkTextWithButton | ComponentPostPostGrid | ComponentMapMap | ComponentGeneralRatings | ComponentGeneralLogos | ComponentPostFeaturedPosts | ComponentGeneralFaq | ComponentGeneralEmployees | ComponentGeneralBooks | ComponentCardsCardWithIconGrid | ComponentBannersCenteredBannerWithLinks | ComponentBannersBannerWithLinks | ComponentBannersBannerWithCustomLinks | ComponentGeneralContact | ComponentTextTextWithComposedImage | ComponentTextTextWithChecklist | ComponentTextDarkTextWithImage | ComponentTextCenteredTextWithLink | ComponentGeneralCourseGrid | ComponentPostDarkPostGrid | ComponentTextSimpleText | ComponentCardsCardWithImageGrid | ComponentTextTextWithCards | ComponentFormGenericForm | ComponentFormEmbeddedForm | Error
+
+scalar PageSectionsDynamicZoneInput
+
+input PageFiltersInput {
+  id: IDFilterInput
+  structure: ComponentGeneralStructureFiltersInput
+  slug: StringFilterInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  publishedAt: DateTimeFilterInput
+  and: [PageFiltersInput]
+  or: [PageFiltersInput]
+  not: PageFiltersInput
+}
+
+input PageInput {
+  structure: ComponentGeneralStructureInput
+  sections: [PageSectionsDynamicZoneInput!]
+  slug: String
+  publishedAt: DateTime
+}
+
+type Page {
+  structure: ComponentGeneralStructure!
+  sections: [PageSectionsDynamicZone]
+  slug: String!
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+type PageEntity {
+  id: ID
+  attributes: Page
+}
+
+type PageEntityResponse {
+  data: PageEntity
+}
+
+type PageEntityResponseCollection {
+  data: [PageEntity!]!
+  meta: ResponseCollectionMeta!
+}
+
+input PopupInput {
+  header: ComponentGeneralTitleAndBoldSubtitleInput
+  form: ID
+  image: ID
+  imageLink: String
+}
+
+type Popup {
+  header: ComponentGeneralTitleAndBoldSubtitle
+  form: FormEntityResponse
+  image: UploadFileEntityResponse
+  imageLink: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type PopupEntity {
+  id: ID
+  attributes: Popup
+}
+
+type PopupEntityResponse {
+  data: PopupEntity
+}
+
+enum ENUM_POST_TYPE {
+  Postagem
+  Video
+  Podcast
+}
+
+input PostFiltersInput {
+  id: IDFilterInput
+  title: StringFilterInput
+  type: StringFilterInput
+  category: StringFilterInput
+  content: StringFilterInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  publishedAt: DateTimeFilterInput
+  and: [PostFiltersInput]
+  or: [PostFiltersInput]
+  not: PostFiltersInput
+}
+
+input PostInput {
+  title: String
+  image: ID
+  type: ENUM_POST_TYPE
+  category: String
+  content: String
+  publishedAt: DateTime
+}
+
+type Post {
+  title: String!
+  image: UploadFileEntityResponse!
+  type: ENUM_POST_TYPE!
+  category: String!
+  content: String!
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+type PostEntity {
+  id: ID
+  attributes: Post
+}
+
+type PostEntityResponse {
+  data: PostEntity
+}
+
+type PostEntityResponseCollection {
+  data: [PostEntity!]!
+  meta: ResponseCollectionMeta!
+}
+
+type PostRelationResponseCollection {
+  data: [PostEntity!]!
+}
+
+input RatingFiltersInput {
+  id: IDFilterInput
+  company: StringFilterInput
+  instagram: StringFilterInput
+  rating: StringFilterInput
+  user: StringFilterInput
+  date: DateFilterInput
+  createdAt: DateTimeFilterInput
+  updatedAt: DateTimeFilterInput
+  and: [RatingFiltersInput]
+  or: [RatingFiltersInput]
+  not: RatingFiltersInput
+}
+
+input RatingInput {
+  company: String
+  instagram: String
+  logo: ID
+  rating: String
+  user: String
+  date: Date
+}
+
+type Rating {
+  company: String!
+  instagram: String
+  logo: UploadFileEntityResponse
+  rating: String!
+  user: String!
+  date: Date
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type RatingEntity {
+  id: ID
+  attributes: Rating
+}
+
+type RatingEntityResponse {
+  data: RatingEntity
+}
+
+type RatingEntityResponseCollection {
+  data: [RatingEntity!]!
+  meta: ResponseCollectionMeta!
+}
+
+type RatingRelationResponseCollection {
+  data: [RatingEntity!]!
+}
+
+input ScriptInput {
+  value: String
+}
+
+type Script {
+  value: String
+  createdAt: DateTime
+  updatedAt: DateTime
+}
+
+type ScriptEntity {
+  id: ID
+  attributes: Script
+}
+
+type ScriptEntityResponse {
+  data: ScriptEntity
+}
+
+input WidgetInput {
+  endDate: DateTime
+  content: ComponentGeneralTitleAndSubtitleInput
+  link: ComponentGeneralLinkInput
+  publishedAt: DateTime
+}
+
+type Widget {
+  endDate: DateTime
+  content: ComponentGeneralTitleAndSubtitle!
+  link: ComponentGeneralLink!
+  createdAt: DateTime
+  updatedAt: DateTime
+  publishedAt: DateTime
+}
+
+type WidgetEntity {
+  id: ID
+  attributes: Widget
+}
+
+type WidgetEntityResponse {
+  data: WidgetEntity
+}
+
+union GenericMorph = ComponentTextTextWithTableAndLink | ComponentTextTextWithTableAndCards | ComponentTextTextWithSteps | ComponentTextTextWithImage | ComponentTextTextWithComposedImage | ComponentTextTextWithChecklist | ComponentTextTextWithCards | ComponentTextSimpleText | ComponentTextImageAndChecklist | ComponentTextDarkTextWithSteps | ComponentTextDarkTextWithStepsColumn | ComponentTextDarkTextWithImage | ComponentTextDarkTextWithButton | ComponentTextCenteredTextWithLink | ComponentTableTable | ComponentTableTableColumn | ComponentTableTableCell | ComponentPostPostGrid | ComponentPostPostGridItem | ComponentPostFeaturedPosts | ComponentPostDarkPostGrid | ComponentMapMap | ComponentMapMapState | ComponentGeneralTitleAndSubtitle | ComponentGeneralTitleAndBoldSubtitle | ComponentGeneralTheme | ComponentGeneralText | ComponentGeneralStructure | ComponentGeneralRatings | ComponentGeneralMobileAndDesktopImages | ComponentGeneralLogos | ComponentGeneralLink | ComponentGeneralLinkWithImage | ComponentGeneralFaq | ComponentGeneralEmployees | ComponentGeneralCustomLink | ComponentGeneralCourseGrid | ComponentGeneralContact | ComponentGeneralBooks | ComponentGeneralBoldText | ComponentFormGenericForm | ComponentFormFormText | ComponentFormFormSelect | ComponentFormFormInput | ComponentFormFormFile | ComponentFormEmbeddedForm | ComponentCardsCardWithImage | ComponentCardsCardWithImageGrid | ComponentCardsCardWithIcon | ComponentCardsCardWithIconGrid | ComponentCardsCardWithButton | ComponentBannersCenteredBannerWithLinks | ComponentBannersBannerWithLinks | ComponentBannersBannerWithCustomLinks | UploadFile | UploadFolder | I18NLocale | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser | Book | Candidate | Contact | Course | EmbeddedForm | Employee | Faq | Footer | Form | Job | Logo | Navbar | Page | Popup | Post | Rating | Script | Widget
+
+input FileInfoInput {
+  name: String
+  alternativeText: String
+  caption: String
+}
+
+type UsersPermissionsMe {
+  id: ID!
+  username: String!
+  email: String
+  confirmed: Boolean
+  blocked: Boolean
+  role: UsersPermissionsMeRole
+}
+
+type UsersPermissionsMeRole {
+  id: ID!
+  name: String!
+  description: String
+  type: String
+}
+
+input UsersPermissionsRegisterInput {
+  username: String!
+  email: String!
+  password: String!
+}
+
+input UsersPermissionsLoginInput {
+  identifier: String!
+  password: String!
+  provider: String! = "local"
+}
+
+type UsersPermissionsPasswordPayload {
+  ok: Boolean!
+}
+
+type UsersPermissionsLoginPayload {
+  jwt: String
+  user: UsersPermissionsMe!
+}
+
+type UsersPermissionsCreateRolePayload {
+  ok: Boolean!
+}
+
+type UsersPermissionsUpdateRolePayload {
+  ok: Boolean!
+}
+
+type UsersPermissionsDeleteRolePayload {
+  ok: Boolean!
+}
+
+input PaginationArg {
+  page: Int
+  pageSize: Int
+  start: Int
+  limit: Int
+}
+
+type Query {
+  uploadFile(id: ID): UploadFileEntityResponse
+  uploadFiles(filters: UploadFileFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UploadFileEntityResponseCollection
+  uploadFolder(id: ID): UploadFolderEntityResponse
+  uploadFolders(filters: UploadFolderFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UploadFolderEntityResponseCollection
+  i18NLocale(id: ID): I18NLocaleEntityResponse
+  i18NLocales(filters: I18NLocaleFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): I18NLocaleEntityResponseCollection
+  usersPermissionsRole(id: ID): UsersPermissionsRoleEntityResponse
+  usersPermissionsRoles(filters: UsersPermissionsRoleFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UsersPermissionsRoleEntityResponseCollection
+  usersPermissionsUser(id: ID): UsersPermissionsUserEntityResponse
+  usersPermissionsUsers(filters: UsersPermissionsUserFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): UsersPermissionsUserEntityResponseCollection
+  book(id: ID): BookEntityResponse
+  books(filters: BookFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): BookEntityResponseCollection
+  candidate(id: ID): CandidateEntityResponse
+  candidates(filters: CandidateFiltersInput, pagination: PaginationArg = {}, sort: [String] = [], publicationState: PublicationState = LIVE): CandidateEntityResponseCollection
+  contact(id: ID): ContactEntityResponse
+  contacts(filters: ContactFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): ContactEntityResponseCollection
+  course(id: ID): CourseEntityResponse
+  courses(filters: CourseFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): CourseEntityResponseCollection
+  embeddedForm(id: ID): EmbeddedFormEntityResponse
+  embeddedForms(filters: EmbeddedFormFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): EmbeddedFormEntityResponseCollection
+  employee(id: ID): EmployeeEntityResponse
+  employees(filters: EmployeeFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): EmployeeEntityResponseCollection
+  faq(id: ID): FaqEntityResponse
+  faqs(filters: FaqFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): FaqEntityResponseCollection
+  footer: FooterEntityResponse
+  form(id: ID): FormEntityResponse
+  forms(filters: FormFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): FormEntityResponseCollection
+  job(id: ID): JobEntityResponse
+  jobs(filters: JobFiltersInput, pagination: PaginationArg = {}, sort: [String] = [], publicationState: PublicationState = LIVE): JobEntityResponseCollection
+  logo(id: ID): LogoEntityResponse
+  logos(filters: LogoFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): LogoEntityResponseCollection
+  navbar: NavbarEntityResponse
+  page(id: ID): PageEntityResponse
+  pages(filters: PageFiltersInput, pagination: PaginationArg = {}, sort: [String] = [], publicationState: PublicationState = LIVE): PageEntityResponseCollection
+  popup: PopupEntityResponse
+  post(id: ID): PostEntityResponse
+  posts(filters: PostFiltersInput, pagination: PaginationArg = {}, sort: [String] = [], publicationState: PublicationState = LIVE): PostEntityResponseCollection
+  rating(id: ID): RatingEntityResponse
+  ratings(filters: RatingFiltersInput, pagination: PaginationArg = {}, sort: [String] = []): RatingEntityResponseCollection
+  script: ScriptEntityResponse
+  widget(publicationState: PublicationState = LIVE): WidgetEntityResponse
+  me: UsersPermissionsMe
+}
+
+type Mutation {
+  createUploadFile(data: UploadFileInput!): UploadFileEntityResponse
+  updateUploadFile(id: ID!, data: UploadFileInput!): UploadFileEntityResponse
+  deleteUploadFile(id: ID!): UploadFileEntityResponse
+  createUploadFolder(data: UploadFolderInput!): UploadFolderEntityResponse
+  updateUploadFolder(id: ID!, data: UploadFolderInput!): UploadFolderEntityResponse
+  deleteUploadFolder(id: ID!): UploadFolderEntityResponse
+  createBook(data: BookInput!): BookEntityResponse
+  updateBook(id: ID!, data: BookInput!): BookEntityResponse
+  deleteBook(id: ID!): BookEntityResponse
+  createCandidate(data: CandidateInput!): CandidateEntityResponse
+  updateCandidate(id: ID!, data: CandidateInput!): CandidateEntityResponse
+  deleteCandidate(id: ID!): CandidateEntityResponse
+  createContact(data: ContactInput!): ContactEntityResponse
+  updateContact(id: ID!, data: ContactInput!): ContactEntityResponse
+  deleteContact(id: ID!): ContactEntityResponse
+  createCourse(data: CourseInput!): CourseEntityResponse
+  updateCourse(id: ID!, data: CourseInput!): CourseEntityResponse
+  deleteCourse(id: ID!): CourseEntityResponse
+  createEmbeddedForm(data: EmbeddedFormInput!): EmbeddedFormEntityResponse
+  updateEmbeddedForm(id: ID!, data: EmbeddedFormInput!): EmbeddedFormEntityResponse
+  deleteEmbeddedForm(id: ID!): EmbeddedFormEntityResponse
+  createEmployee(data: EmployeeInput!): EmployeeEntityResponse
+  updateEmployee(id: ID!, data: EmployeeInput!): EmployeeEntityResponse
+  deleteEmployee(id: ID!): EmployeeEntityResponse
+  createFaq(data: FaqInput!): FaqEntityResponse
+  updateFaq(id: ID!, data: FaqInput!): FaqEntityResponse
+  deleteFaq(id: ID!): FaqEntityResponse
+  updateFooter(data: FooterInput!): FooterEntityResponse
+  deleteFooter: FooterEntityResponse
+  createForm(data: FormInput!): FormEntityResponse
+  updateForm(id: ID!, data: FormInput!): FormEntityResponse
+  deleteForm(id: ID!): FormEntityResponse
+  createJob(data: JobInput!): JobEntityResponse
+  updateJob(id: ID!, data: JobInput!): JobEntityResponse
+  deleteJob(id: ID!): JobEntityResponse
+  createLogo(data: LogoInput!): LogoEntityResponse
+  updateLogo(id: ID!, data: LogoInput!): LogoEntityResponse
+  deleteLogo(id: ID!): LogoEntityResponse
+  updateNavbar(data: NavbarInput!): NavbarEntityResponse
+  deleteNavbar: NavbarEntityResponse
+  createPage(data: PageInput!): PageEntityResponse
+  updatePage(id: ID!, data: PageInput!): PageEntityResponse
+  deletePage(id: ID!): PageEntityResponse
+  updatePopup(data: PopupInput!): PopupEntityResponse
+  deletePopup: PopupEntityResponse
+  createPost(data: PostInput!): PostEntityResponse
+  updatePost(id: ID!, data: PostInput!): PostEntityResponse
+  deletePost(id: ID!): PostEntityResponse
+  createRating(data: RatingInput!): RatingEntityResponse
+  updateRating(id: ID!, data: RatingInput!): RatingEntityResponse
+  deleteRating(id: ID!): RatingEntityResponse
+  updateScript(data: ScriptInput!): ScriptEntityResponse
+  deleteScript: ScriptEntityResponse
+  updateWidget(data: WidgetInput!): WidgetEntityResponse
+  deleteWidget: WidgetEntityResponse
+  upload(refId: ID, ref: String, field: String, info: FileInfoInput, file: Upload!): UploadFileEntityResponse!
+  multipleUpload(refId: ID, ref: String, field: String, files: [Upload]!): [UploadFileEntityResponse]!
+  updateFileInfo(id: ID!, info: FileInfoInput): UploadFileEntityResponse!
+  removeFile(id: ID!): UploadFileEntityResponse
+
+  """Create a new role"""
+  createUsersPermissionsRole(data: UsersPermissionsRoleInput!): UsersPermissionsCreateRolePayload
+
+  """Update an existing role"""
+  updateUsersPermissionsRole(id: ID!, data: UsersPermissionsRoleInput!): UsersPermissionsUpdateRolePayload
+
+  """Delete an existing role"""
+  deleteUsersPermissionsRole(id: ID!): UsersPermissionsDeleteRolePayload
+
+  """Create a new user"""
+  createUsersPermissionsUser(data: UsersPermissionsUserInput!): UsersPermissionsUserEntityResponse!
+
+  """Update an existing user"""
+  updateUsersPermissionsUser(id: ID!, data: UsersPermissionsUserInput!): UsersPermissionsUserEntityResponse!
+
+  """Delete an existing user"""
+  deleteUsersPermissionsUser(id: ID!): UsersPermissionsUserEntityResponse!
+  login(input: UsersPermissionsLoginInput!): UsersPermissionsLoginPayload!
+
+  """Register a user"""
+  register(input: UsersPermissionsRegisterInput!): UsersPermissionsLoginPayload!
+
+  """Request a reset password token"""
+  forgotPassword(email: String!): UsersPermissionsPasswordPayload
+
+  """
+  Reset user password. Confirm with a code (resetToken from forgotPassword)
+  """
+  resetPassword(password: String!, passwordConfirmation: String!, code: String!): UsersPermissionsLoginPayload
+
+  """Change user password. Confirm with the current password."""
+  changePassword(currentPassword: String!, password: String!, passwordConfirmation: String!): UsersPermissionsLoginPayload
+
+  """Confirm an email users email address"""
+  emailConfirmation(confirmation: String!): UsersPermissionsLoginPayload
+}

@@ -1,0 +1,43 @@
+{
+  "collectionName": "components_text_text_with_images",
+  "info": {
+    "displayName": "Text With Image",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": ["images"]
+    },
+    "whatsApp": {
+      "type": "string"
+    },
+    "whatsAppLabel": {
+      "type": "string"
+    },
+    "header": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.title-and-subtitle",
+      "required": true
+    },
+    "text": {
+      "type": "customField",
+      "options": {
+        "output": "HTML",
+        "preset": "rich"
+      },
+      "required": true,
+      "customField": "plugin::ckeditor.CKEditor"
+    },
+    "theme": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.theme",
+      "required": false
+    }
+  }
+}

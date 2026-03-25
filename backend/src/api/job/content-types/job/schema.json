@@ -1,0 +1,114 @@
+{
+  "kind": "collectionType",
+  "collectionName": "jobs",
+  "info": {
+    "singularName": "job",
+    "pluralName": "jobs",
+    "displayName": "Job",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "benefits": {
+      "type": "component",
+      "repeatable": true,
+      "component": "general.text"
+    },
+    "requirements": {
+      "type": "component",
+      "repeatable": true,
+      "component": "general.text"
+    },
+    "salary": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string",
+      "required": true
+    },
+    "companyDescription": {
+      "type": "text"
+    },
+    "companyLocation": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string",
+      "required": true
+    },
+    "remote": {
+      "type": "customField",
+      "options": [
+        "Presencial",
+        "Híbrido",
+        "Remoto"
+      ],
+      "customField": "plugin::multi-select.multi-select",
+      "required": true
+    },
+    "seniorityLevel": {
+      "type": "customField",
+      "options": [
+        "Estágio",
+        "Assistente",
+        "Júnior",
+        "Pleno",
+        "Sênior",
+        "Diretor",
+        "Trainee"
+      ],
+      "required": true,
+      "customField": "plugin::multi-select.multi-select"
+    },
+    "contract": {
+      "type": "customField",
+      "options": [
+        "CLT",
+        "PJ",
+        "Associado",
+        "Sócio de serviço",
+        "A combinar",
+        "Contrato"
+      ],
+      "customField": "plugin::multi-select.multi-select",
+      "required": true
+    },
+    "email": {
+      "type": "string",
+      "required": false
+    },
+    "code": {
+      "type": "string",
+      "required": true
+    },
+    "details": {
+      "type": "customField",
+      "options": {
+        "output": "HTML",
+        "preset": "rich"
+      },
+      "customField": "plugin::ckeditor.CKEditor"
+    },
+    "description": {
+      "type": "customField",
+      "options": {
+        "output": "HTML",
+        "preset": "rich"
+      },
+      "required": true,
+      "customField": "plugin::ckeditor.CKEditor"
+    },
+    "embeddedForm": {
+      "type": "component",
+      "repeatable": false,
+      "component": "form.embedded-form"
+    }
+  }
+}

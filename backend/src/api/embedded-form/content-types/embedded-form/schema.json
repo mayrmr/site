@@ -1,0 +1,22 @@
+{
+  "kind": "collectionType",
+  "collectionName": "embedded_forms",
+  "info": {
+    "singularName": "embedded-form",
+    "pluralName": "embedded-forms",
+    "displayName": "Embedded Form"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "code": {
+      "type": "text"
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

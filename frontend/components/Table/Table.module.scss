@@ -1,0 +1,47 @@
+.table {
+  gap: 3px;
+  box-shadow: 0 0 25px rgba(0, 0, 0, 0.05);
+  background: var(--color-light-gray-2);
+
+  @media (min-width: 1001px) {
+    display: flex;
+    border-radius: 6px;
+    overflow: clip;
+  }
+
+  @media (max-width: 1000px) {
+    display: grid;
+    gap: 15px;
+  }
+}
+
+.column {
+  display: grid;
+  gap: 3px;
+
+  @media (min-width: 1001px) {
+    flex-basis: 100%;
+  }
+
+  @media (max-width: 1000px) {
+    border-radius: 6px;
+    overflow: clip;
+  }
+}
+
+.cell {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 7px;
+  background: white;
+  padding: 10px;
+  height: 85px;
+  color: var(--color-gray);
+  font-size: 14px;
+  text-align: center;
+}
+
+.icon {
+  fill: var(--color-green);
+}

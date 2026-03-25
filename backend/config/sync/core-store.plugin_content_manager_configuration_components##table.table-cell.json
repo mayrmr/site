@@ -1,0 +1,76 @@
+{
+  "key": "plugin_content_manager_configuration_components::table.table-cell",
+  "value": {
+    "settings": {
+      "bulkable": true,
+      "filterable": true,
+      "searchable": true,
+      "pageSize": 10,
+      "mainField": "value",
+      "defaultSortBy": "value",
+      "defaultSortOrder": "ASC"
+    },
+    "metadatas": {
+      "id": {
+        "edit": {},
+        "list": {
+          "label": "id",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "value": {
+        "edit": {
+          "label": "Valor",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "value",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "checkIcon": {
+        "edit": {
+          "label": "Check",
+          "description": "Exibir ícone Check",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "checkIcon",
+          "searchable": true,
+          "sortable": true
+        }
+      }
+    },
+    "layouts": {
+      "list": [
+        "id",
+        "value",
+        "checkIcon"
+      ],
+      "edit": [
+        [
+          {
+            "name": "value",
+            "size": 8
+          },
+          {
+            "name": "checkIcon",
+            "size": 4
+          }
+        ]
+      ]
+    },
+    "uid": "table.table-cell",
+    "isComponent": true
+  },
+  "type": "object",
+  "environment": null,
+  "tag": null
+}

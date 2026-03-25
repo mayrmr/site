@@ -1,0 +1,10 @@
+.container {
+  display: grid;
+  position: relative;
+  gap: 20px;
+  margin-block: -50px var(--section-spacing);
+
+  @media (min-width: 1001px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "collectionName": "components_text_image_and_checklists",
+  "info": {
+    "displayName": "Image And Checklist",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "required": true,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "columns": {
+      "type": "integer",
+      "required": true,
+      "max": 2,
+      "min": 1
+    },
+    "list": {
+      "displayName": "Bold Text",
+      "type": "component",
+      "repeatable": true,
+      "component": "general.bold-text",
+      "required": true
+    }
+  }
+}

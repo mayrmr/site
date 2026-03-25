@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_form_form_texts",
+  "info": {
+    "displayName": "Form Text"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "placeholder": {
+      "type": "string",
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "required": true
+    }
+  }
+}

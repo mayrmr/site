@@ -1,0 +1,27 @@
+.container {
+  margin-inline: auto;
+
+  &[data-size='1700'] {
+    width: min(1700px, 95%);
+  }
+
+  &[data-size='1300'] {
+    width: min(1300px, 95%);
+  }
+
+  &[data-size='1000'] {
+    width: min(1000px, 95%);
+  }
+
+  &[data-size='800'] {
+    width: min(800px, 95%);
+  }
+
+  &[data-size='700'] {
+    width: min(700px, 95%);
+  }
+
+  &[data-size='500'] {
+    width: min(500px, 95%);
+  }
+}

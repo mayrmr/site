@@ -1,0 +1,17 @@
+.wrapper {
+  background: var(--color-light-gray-1);
+  padding-block: var(--section-spacing);
+}
+
+.container {
+  border-radius: 36px;
+  background: white;
+
+  @media (min-width: 1001px) {
+    padding: 60px 60px 40px;
+  }
+
+  @media (max-width: 1000px) {
+    padding: 30px 30px 10px;
+  }
+}

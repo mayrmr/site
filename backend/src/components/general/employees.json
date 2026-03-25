@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_general_employees",
+  "info": {
+    "displayName": "Employees",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "header": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.title-and-subtitle",
+      "required": true
+    },
+    "featuredEmployees": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::employee.employee"
+    },
+    "employees": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::employee.employee"
+    }
+  }
+}

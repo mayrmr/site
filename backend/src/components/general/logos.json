@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_general_logos",
+  "info": {
+    "displayName": "Logos",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "items": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::logo.logo"
+    }
+  }
+}

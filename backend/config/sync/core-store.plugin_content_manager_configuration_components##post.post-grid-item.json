@@ -1,0 +1,77 @@
+{
+  "key": "plugin_content_manager_configuration_components::post.post-grid-item",
+  "value": {
+    "settings": {
+      "bulkable": true,
+      "filterable": true,
+      "searchable": true,
+      "pageSize": 10,
+      "mainField": "id",
+      "defaultSortBy": "id",
+      "defaultSortOrder": "ASC"
+    },
+    "metadatas": {
+      "id": {
+        "edit": {},
+        "list": {
+          "label": "id",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "columns": {
+        "edit": {
+          "label": "Colunas",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "columns",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "post": {
+        "edit": {
+          "label": "Post",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true,
+          "mainField": "title"
+        },
+        "list": {
+          "label": "post",
+          "searchable": true,
+          "sortable": true
+        }
+      }
+    },
+    "layouts": {
+      "list": [
+        "id",
+        "columns",
+        "post"
+      ],
+      "edit": [
+        [
+          {
+            "name": "post",
+            "size": 8
+          },
+          {
+            "name": "columns",
+            "size": 4
+          }
+        ]
+      ]
+    },
+    "uid": "post.post-grid-item",
+    "isComponent": true
+  },
+  "type": "object",
+  "environment": null,
+  "tag": null
+}

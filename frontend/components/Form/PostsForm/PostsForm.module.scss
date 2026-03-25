@@ -1,0 +1,17 @@
+.container {
+  padding-block: var(--section-spacing) 40px;
+}
+
+.form {
+  display: grid;
+  margin-top: -20px;
+
+  @media (min-width: 1001px) {
+    grid-template-columns: 1fr 1fr 2fr;
+    gap: 15px;
+  }
+
+  @media (max-width: 1000px) {
+    gap: 10px;
+  }
+}

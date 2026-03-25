@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_form_embedded_forms",
+  "info": {
+    "displayName": "Embedded Form"
+  },
+  "options": {},
+  "attributes": {
+    "header": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.title-and-bold-subtitle"
+    },
+    "form": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::embedded-form.embedded-form"
+    }
+  }
+}

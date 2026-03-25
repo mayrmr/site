@@ -1,0 +1,44 @@
+.wrapper {
+  background: var(--color-dark);
+  padding-top: var(--section-spacing);
+
+  @media (min-width: 1001px) {
+    margin-bottom: calc(var(--section-spacing) + 100px);
+  }
+
+  @media (max-width: 1000px) {
+    margin-bottom: calc(var(--section-spacing) + 50px);
+  }
+}
+
+.carousel {
+  @media (min-width: 1001px) {
+    translate: 0 100px;
+    margin-top: -100px;
+  }
+
+  @media (max-width: 1000px) {
+    translate: 0 50px;
+    margin-top: -50px;
+  }
+}
+
+.carouselContainer {
+  @media (min-width: 1001px) {
+    justify-content: center;
+  }
+}
+
+.slide {
+  display: block;
+  padding: 10px;
+}
+
+.image {
+  display: block;
+  border-radius: 6px;
+  aspect-ratio: 0.77 / 1;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}

@@ -1,0 +1,42 @@
+{
+  "collectionName": "components_text_text_with_composed_images",
+  "info": {
+    "displayName": "Text With Composed Image"
+  },
+  "options": {},
+  "attributes": {
+    "mainImage": {
+      "allowedTypes": ["images"],
+      "type": "media",
+      "multiple": false,
+      "required": true
+    },
+    "secondaryImage": {
+      "allowedTypes": ["images"],
+      "type": "media",
+      "multiple": false,
+      "required": true
+    },
+    "header": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.title-and-subtitle",
+      "required": true
+    },
+    "text": {
+      "type": "customField",
+      "options": {
+        "output": "HTML",
+        "preset": "rich"
+      },
+      "required": true,
+      "customField": "plugin::ckeditor.CKEditor"
+    },
+    "theme": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.theme",
+      "required": false
+    }
+  }
+}

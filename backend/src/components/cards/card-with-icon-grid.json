@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_cards_card_with_icon_grids",
+  "info": {
+    "displayName": "Card With Icon Grid"
+  },
+  "options": {},
+  "attributes": {
+    "columns": {
+      "type": "integer",
+      "required": true,
+      "max": 6,
+      "min": 1
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "cards.card-with-icon",
+      "required": true
+    },
+    "theme": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.theme",
+      "required": false
+    }
+  }
+}

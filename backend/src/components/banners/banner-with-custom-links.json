@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_banners_banner_with_custom_links",
+  "info": {
+    "displayName": "Banner With Custom Links",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "links": {
+      "displayName": "Custom Link",
+      "type": "component",
+      "repeatable": true,
+      "component": "general.custom-link"
+    },
+    "content": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.title-and-subtitle",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,119 @@
+.container {
+  display: grid;
+  margin-block: var(--section-spacing);
+
+  @media (min-width: 1001px) {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  @media (max-width: 1000px) {
+    gap: 20px;
+  }
+}
+
+.card {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  border: 1px solid var(--color-light-gray-2);
+  border-radius: 6px;
+  background: var(--color-light-gray-1);
+
+  @media (min-width: 1001px) {
+    transition: 0.4s;
+
+    &:hover {
+      translate: -2px -5px;
+      box-shadow: 2px 5px 20px rgba(0, 0, 0, 0.1);
+    }
+  }
+}
+
+.image {
+  border-radius: 6px 0 0 6px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.content {
+  @media (min-width: 1001px) {
+    padding: 15px;
+  }
+
+  @media (max-width: 1000px) {
+    padding: 7px;
+  }
+}
+
+.title {
+  font-weight: var(--font-regular);
+}
+
+.description {
+  display: -webkit-box; // max lines prop
+  overflow: hidden; // max lines prop
+  line-height: 1.3;
+  -webkit-box-orient: vertical; // max lines prop
+  color: var(--color-gray);
+  font-size: 14px;
+
+  @media (min-width: 1001px) {
+    -webkit-line-clamp: 3; // max lines prop
+    line-clamp: 3; // max lines prop
+    margin-block: 12px;
+  }
+
+  @media (max-width: 1000px) {
+    -webkit-line-clamp: 2; // max lines prop
+    line-clamp: 2; // max lines prop
+    margin-block: 6px;
+  }
+}
+
+.footer {
+  display: flex;
+  justify-content: space-between;
+}
+
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: var(--font-bold);
+  font-size: 13px;
+
+  &[data-color='orange'] {
+    color: var(--color-orange);
+  }
+
+  &[data-color='primary'] {
+    color: var(--color-primary);
+  }
+
+  @media (min-width: 1001px) {
+    &[data-color='blue'] {
+      color: var(--color-blue);
+    }
+  }
+
+  @media (max-width: 1000px) {
+    &[data-color='blue'] {
+      display: none;
+    }
+  }
+}
+
+.icon {
+  &[data-color='blue'] {
+    fill: var(--color-blue);
+  }
+
+  &[data-color='orange'] {
+    fill: var(--color-orange);
+  }
+
+  &[data-color='primary'] {
+    fill: var(--color-primary);
+  }
+}

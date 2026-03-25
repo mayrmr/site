@@ -1,0 +1,124 @@
+{
+  "kind": "collectionType",
+  "collectionName": "candidates",
+  "info": {
+    "singularName": "candidate",
+    "pluralName": "candidates",
+    "displayName": "Candidate",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "experience": {
+      "type": "component",
+      "repeatable": true,
+      "component": "general.text"
+    },
+    "education": {
+      "type": "component",
+      "repeatable": true,
+      "component": "general.text"
+    },
+    "seeking": {
+      "type": "component",
+      "repeatable": true,
+      "component": "general.text",
+      "required": true
+    },
+    "location": {
+      "type": "string",
+      "required": true
+    },
+    "gender": {
+      "type": "string"
+    },
+    "age": {
+      "type": "string"
+    },
+    "role": {
+      "type": "customField",
+      "options": [
+        "Estagiário",
+        "Auxiliar",
+        "Assistente",
+        "Analista",
+        "Encarregado",
+        "Consultor",
+        "Supervisor",
+        "Coordenador",
+        "Gestor",
+        "Gerente",
+        "Diretor",
+        "Sócio",
+        "Advogado",
+        "Controller Jurídico",
+        "Paralegal",
+        "SDR",
+        "Closer",
+        "Calculista",
+        "Vendedor",
+        "Secretária",
+        "Recepcionista",
+        "Atendente",
+        "Negociador"
+      ],
+      "required": true,
+      "customField": "plugin::multi-select.multi-select"
+    },
+    "remote": {
+      "type": "customField",
+      "options": [
+        "Presencial",
+        "Híbrido",
+        "Remoto"
+      ],
+      "customField": "plugin::multi-select.multi-select",
+      "required": true
+    },
+    "seniorityLevel": {
+      "type": "enumeration",
+      "enum": [
+        "Estágio",
+        "Assistente",
+        "Júnior",
+        "Pleno",
+        "Sênior",
+        "Diretor",
+        "Trainee"
+      ],
+      "required": true
+    },
+    "move": {
+      "type": "boolean",
+      "default": false
+    },
+    "whatsApp": {
+      "type": "string",
+      "required": true
+    },
+    "code": {
+      "type": "string",
+      "required": true
+    },
+    "about": {
+      "type": "customField",
+      "options": {
+        "output": "HTML",
+        "preset": "rich"
+      },
+      "required": true,
+      "customField": "plugin::ckeditor.CKEditor"
+    },
+    "profile": {
+      "type": "customField",
+      "options": {
+        "output": "HTML",
+        "preset": "rich"
+      },
+      "customField": "plugin::ckeditor.CKEditor"
+    }
+  }
+}

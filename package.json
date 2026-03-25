@@ -1,0 +1,15 @@
+{
+  "name": "radargestao",
+  "version": "1.0.0",
+  "author": "Jhonny Izidoro Menarim",
+  "devDependencies": {
+    "@types/node": "^22.13.0",
+    "husky": "^9.1.5",
+    "lint-staged": "^15.2.10",
+    "prettier": "^3.3.3"
+  },
+  "scripts": {
+    "prepare": "husky",
+    "lint-staged": "lint-staged --concurrent true"
+  }
+}

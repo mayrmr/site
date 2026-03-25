@@ -1,0 +1,39 @@
+{
+  "kind": "singleType",
+  "collectionName": "navbars",
+  "info": {
+    "singularName": "navbar",
+    "pluralName": "navbars",
+    "displayName": "Navbar"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "logo": {
+      "allowedTypes": [
+        "images"
+      ],
+      "type": "media",
+      "multiple": false,
+      "required": true
+    },
+    "links": {
+      "displayName": "Link",
+      "type": "component",
+      "repeatable": true,
+      "component": "general.link"
+    },
+    "dropdownLabel": {
+      "type": "string",
+      "required": true
+    },
+    "dropdownLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "general.link",
+      "required": true
+    }
+  }
+}

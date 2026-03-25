@@ -1,0 +1,4 @@
+{
+  "graphql-config.load.rootDir": "./frontend/graphql",
+  "graphql-config.load.legacy": true
+}

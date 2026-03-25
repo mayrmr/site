@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_table_table_cells",
+  "info": {
+    "displayName": "Table Cell"
+  },
+  "options": {},
+  "attributes": {
+    "value": {
+      "type": "customField",
+      "options": {
+        "output": "html"
+      },
+      "required": true,
+      "customField": "plugin::bold-title-editor.title"
+    },
+    "checkIcon": {
+      "type": "boolean",
+      "default": false,
+      "required": true
+    }
+  }
+}

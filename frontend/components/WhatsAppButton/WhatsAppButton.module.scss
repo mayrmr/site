@@ -1,0 +1,14 @@
+.button {
+  position: fixed;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  border-radius: 50%;
+  background: var(--color-green);
+  padding: 15px;
+}
+
+.icon {
+  fill: white;
+  display: block;
+}

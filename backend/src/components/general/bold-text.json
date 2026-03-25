@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_general_bold_texts",
+  "info": {
+    "displayName": "Bold Text"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "customField",
+      "options": {
+        "output": "html"
+      },
+      "required": true,
+      "customField": "plugin::bold-title-editor.title"
+    }
+  }
+}

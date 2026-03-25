@@ -1,0 +1,16 @@
+.wrapper {
+  background: var(--color-light-gray-1);
+  padding-block: var(--section-spacing);
+}
+
+.cards {
+  gap: 30px;
+
+  @media (min-width: 1001px) {
+    display: flex;
+  }
+
+  @media (max-width: 1000px) {
+    display: grid;
+  }
+}

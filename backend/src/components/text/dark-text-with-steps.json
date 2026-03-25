@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_text_dark_text_with_steps",
+  "info": {
+    "displayName": "Dark Text With Steps"
+  },
+  "options": {},
+  "attributes": {
+    "columns": {
+      "displayName": "Dark Text With Steps Column",
+      "type": "component",
+      "repeatable": true,
+      "component": "text.dark-text-with-steps-column",
+      "required": true
+    },
+    "header": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.title-and-subtitle",
+      "required": true
+    }
+  }
+}

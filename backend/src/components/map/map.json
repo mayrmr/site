@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_map_maps",
+  "info": {
+    "displayName": "Map",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "states": {
+      "displayName": "Map State",
+      "type": "component",
+      "repeatable": true,
+      "component": "map.map-state"
+    },
+    "numbers": {
+      "type": "component",
+      "repeatable": true,
+      "component": "general.title-and-subtitle",
+      "required": true
+    }
+  }
+}

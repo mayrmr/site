@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_general_title_and_subtitles",
+  "info": {
+    "displayName": "Title And Subtitle",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": false
+    },
+    "subtitle": {
+      "type": "string",
+      "required": false
+    }
+  }
+}

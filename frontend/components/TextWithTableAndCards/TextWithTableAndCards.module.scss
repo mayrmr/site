@@ -1,0 +1,26 @@
+.wrapper {
+  background: var(--color-light-gray-1);
+  padding-block: var(--section-spacing);
+}
+
+.cards {
+  gap: 30px;
+
+  @media (min-width: 1001px) {
+    display: flex;
+  }
+
+  @media (max-width: 1000px) {
+    display: grid;
+  }
+}
+
+.tableTitle {
+  margin-block: 50px 15px;
+  font-size: 20px;
+}
+
+.footer {
+  margin-top: 50px;
+  color: var(--color-gray);
+}

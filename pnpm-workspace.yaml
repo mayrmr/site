@@ -1,0 +1,10 @@
+packages:
+  - backend
+  - frontend
+onlyBuiltDependencies:
+  - '@apollo/protobufjs'
+  - '@strapi/strapi'
+  - '@swc/core'
+  - core-js-pure
+  - esbuild
+  - sharp

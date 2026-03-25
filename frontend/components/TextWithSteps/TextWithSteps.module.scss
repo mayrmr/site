@@ -1,0 +1,49 @@
+.wrapper {
+  display: grid;
+  margin-block: var(--section-spacing);
+
+  @media (min-width: 1001px) {
+    grid-template-columns: 3fr 2fr;
+    align-items: center;
+    gap: 160px;
+  }
+}
+
+.left {
+  @media (min-width: 1001px) {
+    padding-top: 50px;
+  }
+}
+
+.right {
+  border-radius: 36px;
+  background: var(--color-light-gray-1);
+
+  @media (min-width: 1001px) {
+    padding: 50px;
+  }
+
+  @media (max-width: 1000px) {
+    padding: 50px 25px;
+  }
+}
+
+.button {
+  display: block;
+  margin-top: 50px;
+  box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 5px;
+  background: var(--color-primary);
+  padding: 15px;
+  color: white;
+  text-align: center;
+  text-transform: uppercase;
+
+  @media (min-width: 1001px) {
+    transition: 0.3s;
+
+    &:hover {
+      background: var(--color-dark);
+    }
+  }
+}

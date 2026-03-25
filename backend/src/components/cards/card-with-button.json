@@ -1,0 +1,26 @@
+{
+  "collectionName": "components_cards_card_with_buttons",
+  "info": {
+    "displayName": "Card With Button"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "text",
+      "required": true
+    },
+    "button": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.link",
+      "required": true
+    },
+    "feature": {
+      "type": "string"
+    }
+  }
+}

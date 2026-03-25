@@ -1,0 +1,87 @@
+.container {
+  display: grid;
+  gap: 30px;
+  margin-block: var(--section-spacing);
+
+  @media (min-width: 1001px) {
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+  }
+}
+
+.state {
+  fill: var(--color-light-gray-3);
+  transition: 0.2s;
+
+  &:hover {
+    fill: var(--color-dark);
+  }
+}
+
+.mapWrapper {
+  position: relative;
+
+  @media (max-width: 1000px) {
+    order: 1;
+  }
+}
+
+.tooltip {
+  display: none;
+  position: absolute;
+  translate: 0 -100%;
+  border-radius: 6px;
+  background: var(--color-primary);
+  padding: 12px;
+  max-width: 240px;
+  pointer-events: none;
+  color: white;
+  font-size: 14px;
+  line-height: 1.3;
+}
+
+.title {
+  font-weight: var(--font-light);
+
+  @media (min-width: 1001px) {
+    font-size: 72px;
+  }
+
+  @media (max-width: 1000px) {
+    font-size: 42px;
+  }
+}
+
+.numbers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  @media (min-width: 1001px) {
+    row-gap: 40px;
+    margin-top: 70px;
+  }
+
+  @media (max-width: 1000px) {
+    gap: 20px;
+    margin-top: 30px;
+  }
+}
+
+.numbersValue {
+  color: var(--color-purple-3);
+  font-weight: var(--font-extrabold);
+
+  @media (min-width: 1001px) {
+    font-size: 70px;
+  }
+
+  @media (max-width: 1000px) {
+    font-size: 36px;
+  }
+}
+
+.numberText {
+  display: block;
+  font-size: 14px;
+  text-transform: uppercase;
+}

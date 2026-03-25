@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_general_ratings",
+  "info": {
+    "displayName": "Ratings",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "ratings": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::rating.rating"
+    },
+    "text": {
+      "type": "customField",
+      "options": {
+        "output": "html"
+      },
+      "customField": "plugin::bold-title-editor.title",
+      "required": true
+    },
+    "header": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.title-and-subtitle",
+      "required": true
+    }
+  }
+}

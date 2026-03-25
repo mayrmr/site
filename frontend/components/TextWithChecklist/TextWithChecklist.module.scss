@@ -1,0 +1,30 @@
+.item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 30px;
+}
+
+.icon {
+  fill: var(--color-green);
+  flex-shrink: 0;
+}
+
+.title {
+  &[data-dark='true'] {
+    color: white;
+  }
+}
+
+.subtitle {
+  margin-top: 5px;
+  font-size: 15px;
+
+  &[data-dark='true'] {
+    color: var(--color-light-gray-3);
+  }
+
+  &[data-dark='false'] {
+    color: var(--color-gray);
+  }
+}

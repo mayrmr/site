@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_table_table_columns",
+  "info": {
+    "displayName": "Table Column"
+  },
+  "options": {},
+  "attributes": {
+    "cells": {
+      "displayName": "Table Cell",
+      "type": "component",
+      "repeatable": true,
+      "component": "table.table-cell",
+      "required": true
+    }
+  }
+}

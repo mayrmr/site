@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_post_post_grid_items",
+  "info": {
+    "displayName": "Post Grid Item"
+  },
+  "options": {},
+  "attributes": {
+    "columns": {
+      "type": "integer",
+      "max": 4,
+      "min": 1,
+      "required": true
+    },
+    "post": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::post.post"
+    }
+  }
+}

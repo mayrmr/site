@@ -1,0 +1,36 @@
+{
+  "collectionName": "components_form_form_selects",
+  "info": {
+    "displayName": "Form Select",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "placeholder": {
+      "type": "string",
+      "required": true
+    },
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "options": {
+      "type": "text",
+      "required": true
+    },
+    "size": {
+      "type": "enumeration",
+      "enum": ["Linha inteira", "Meia linha"],
+      "required": true
+    },
+    "required": {
+      "type": "boolean",
+      "default": false,
+      "required": true
+    }
+  }
+}

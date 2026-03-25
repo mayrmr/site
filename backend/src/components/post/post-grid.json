@@ -1,0 +1,15 @@
+{
+  "collectionName": "components_post_post_grids",
+  "info": {
+    "displayName": "Post Grid"
+  },
+  "options": {},
+  "attributes": {
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "post.post-grid-item",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_general_contacts",
+  "info": {
+    "displayName": "Contact",
+    "description": ""
+  },
+  "options": {},
+  "attributes": {
+    "whatsApp": {
+      "type": "string",
+      "required": false
+    },
+    "phone": {
+      "type": "string",
+      "required": false
+    },
+    "email": {
+      "type": "string",
+      "required": false
+    },
+    "officeHours": {
+      "type": "string",
+      "required": false
+    },
+    "header": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.title-and-bold-subtitle",
+      "required": true
+    },
+    "form": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::form.form"
+    }
+  }
+}

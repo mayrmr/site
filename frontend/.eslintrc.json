@@ -1,0 +1,16 @@
+{
+  "extends": [
+    "next/core-web-vitals",
+    "prettier",
+    "plugin:prettier/recommended",
+    "plugin:@typescript-eslint/recommended"
+  ],
+  "rules": {
+    "react/jsx-curly-brace-presence": ["warn", "never"],
+    "react/jsx-boolean-value": ["warn", "never"],
+    "react/self-closing-comp": "error",
+    "eqeqeq": "error",
+    "prefer-template": 1
+  },
+  "ignorePatterns": ["prettier.config.mjs"]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "frontend",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "gql": "gql.tada generate schema $(grep API_URL .env | head -1 | cut -d '=' -f2)/graphql --output ./graphql/schema.graphql && gql.tada generate-output"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.650.0",
+    "gql.tada": "^1.8.7",
+    "graphql": "^16.9.0",
+    "next": "14.2.7",
+    "react": "^18",
+    "react-dom": "^18",
+    "react-multi-carousel": "^2.8.5",
+    "resend": "^4.0.0",
+    "sass": "^1.78.0",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@trivago/prettier-plugin-sort-imports": "^4.3.0",
+    "@types/react": "^18",
+    "@types/react-dom": "^18",
+    "@typescript-eslint/eslint-plugin": "^8.4.0",
+    "eslint": "^8",
+    "eslint-config-next": "14.2.7",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-prettier": "^5.2.1",
+    "prettier-plugin-css-order": "^2.1.2",
+    "typescript": "^5"
+  },
+  "lint-staged": {
+    "*.{js,ts,tsx,jsx}": [
+      "eslint"
+    ]
+  }
+}

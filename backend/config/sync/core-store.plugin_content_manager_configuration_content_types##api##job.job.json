@@ -1,0 +1,412 @@
+{
+  "key": "plugin_content_manager_configuration_content_types::api::job.job",
+  "value": {
+    "settings": {
+      "bulkable": true,
+      "filterable": true,
+      "searchable": true,
+      "pageSize": 50,
+      "mainField": "title",
+      "defaultSortBy": "title",
+      "defaultSortOrder": "ASC"
+    },
+    "metadatas": {
+      "id": {
+        "edit": {},
+        "list": {
+          "label": "id",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "title": {
+        "edit": {
+          "label": "Título",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Título",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "benefits": {
+        "edit": {
+          "label": "Benefícios",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "benefits",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "requirements": {
+        "edit": {
+          "label": "Requisitos",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "requirements",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "salary": {
+        "edit": {
+          "label": "Remuneração",
+          "description": "Use \"A combinar\" ou \"R$ 5.000\"",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "salary",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "location": {
+        "edit": {
+          "label": "Localização da vaga",
+          "description": "Cidade / UF",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Localização",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "companyDescription": {
+        "edit": {
+          "label": "Descrição da empresa",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "companyDescription",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "companyLocation": {
+        "edit": {
+          "label": "Localização da empresa",
+          "description": "Cidade / UF",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "companyLocation",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "role": {
+        "edit": {
+          "label": "Função",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Função",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "remote": {
+        "edit": {
+          "label": "Local de trabalho",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "remote",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "seniorityLevel": {
+        "edit": {
+          "label": "Senhoridade",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "seniorityLevel",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "contract": {
+        "edit": {
+          "label": "Tipo de contratação",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "contract",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "email": {
+        "edit": {
+          "label": "E-mail",
+          "description": "Que poderá receber o currículo",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "email",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "code": {
+        "edit": {
+          "label": "Código",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Código",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "details": {
+        "edit": {
+          "label": "Detalhes",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "details",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "description": {
+        "edit": {
+          "label": "Descrição",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "description",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "embeddedForm": {
+        "edit": {
+          "label": "Formulário incorporado",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "embeddedForm",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "createdAt": {
+        "edit": {
+          "label": "createdAt",
+          "description": "",
+          "placeholder": "",
+          "visible": false,
+          "editable": true
+        },
+        "list": {
+          "label": "Criação",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "updatedAt": {
+        "edit": {
+          "label": "updatedAt",
+          "description": "",
+          "placeholder": "",
+          "visible": false,
+          "editable": true
+        },
+        "list": {
+          "label": "updatedAt",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "createdBy": {
+        "edit": {
+          "label": "createdBy",
+          "description": "",
+          "placeholder": "",
+          "visible": false,
+          "editable": true,
+          "mainField": "firstname"
+        },
+        "list": {
+          "label": "createdBy",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "updatedBy": {
+        "edit": {
+          "label": "updatedBy",
+          "description": "",
+          "placeholder": "",
+          "visible": false,
+          "editable": true,
+          "mainField": "firstname"
+        },
+        "list": {
+          "label": "updatedBy",
+          "searchable": true,
+          "sortable": true
+        }
+      }
+    },
+    "layouts": {
+      "edit": [
+        [
+          {
+            "name": "title",
+            "size": 6
+          },
+          {
+            "name": "code",
+            "size": 6
+          }
+        ],
+        [
+          {
+            "name": "email",
+            "size": 6
+          },
+          {
+            "name": "salary",
+            "size": 6
+          }
+        ],
+        [
+          {
+            "name": "description",
+            "size": 12
+          }
+        ],
+        [
+          {
+            "name": "details",
+            "size": 12
+          }
+        ],
+        [
+          {
+            "name": "benefits",
+            "size": 12
+          }
+        ],
+        [
+          {
+            "name": "requirements",
+            "size": 12
+          }
+        ],
+        [
+          {
+            "name": "location",
+            "size": 6
+          },
+          {
+            "name": "companyLocation",
+            "size": 6
+          }
+        ],
+        [
+          {
+            "name": "companyDescription",
+            "size": 12
+          }
+        ],
+        [
+          {
+            "name": "remote",
+            "size": 12
+          }
+        ],
+        [
+          {
+            "name": "seniorityLevel",
+            "size": 12
+          }
+        ],
+        [
+          {
+            "name": "role",
+            "size": 12
+          }
+        ],
+        [
+          {
+            "name": "contract",
+            "size": 12
+          }
+        ],
+        [
+          {
+            "name": "embeddedForm",
+            "size": 12
+          }
+        ]
+      ],
+      "list": [
+        "id",
+        "code",
+        "title",
+        "location",
+        "role",
+        "createdAt"
+      ]
+    },
+    "uid": "api::job.job"
+  },
+  "type": "object",
+  "environment": null,
+  "tag": null
+}

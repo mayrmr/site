@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_post_dark_post_grids",
+  "info": {
+    "displayName": "Dark Post Grid"
+  },
+  "options": {},
+  "attributes": {
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "post.post-grid-item",
+      "required": true
+    },
+    "header": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.title-and-subtitle",
+      "required": true
+    }
+  }
+}

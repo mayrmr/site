@@ -1,0 +1,15 @@
+.wrapper {
+  &[data-theme='white'] {
+    margin-block: var(--section-spacing);
+  }
+
+  &[data-theme='gray'] {
+    background: var(--color-light-gray-1);
+    padding-block: var(--section-spacing);
+  }
+
+  &[data-theme='dark'] {
+    background: var(--color-dark);
+    padding-block: var(--section-spacing);
+  }
+}

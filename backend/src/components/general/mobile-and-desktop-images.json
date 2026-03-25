@@ -1,0 +1,25 @@
+{
+  "collectionName": "components_general_mobile_and_desktop_images",
+  "info": {
+    "displayName": "Mobile And Desktop Images"
+  },
+  "options": {},
+  "attributes": {
+    "mobile": {
+      "allowedTypes": [
+        "images"
+      ],
+      "type": "media",
+      "multiple": false,
+      "required": true
+    },
+    "desktop": {
+      "allowedTypes": [
+        "images"
+      ],
+      "type": "media",
+      "multiple": false,
+      "required": true
+    }
+  }
+}

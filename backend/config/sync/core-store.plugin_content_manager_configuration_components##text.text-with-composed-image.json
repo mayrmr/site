@@ -1,0 +1,137 @@
+{
+  "key": "plugin_content_manager_configuration_components::text.text-with-composed-image",
+  "value": {
+    "settings": {
+      "bulkable": true,
+      "filterable": true,
+      "searchable": true,
+      "pageSize": 10,
+      "mainField": "id",
+      "defaultSortBy": "id",
+      "defaultSortOrder": "ASC"
+    },
+    "metadatas": {
+      "id": {
+        "edit": {},
+        "list": {
+          "label": "id",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "mainImage": {
+        "edit": {
+          "label": "Imagem principal",
+          "description": "Imagem frontal (300x450)",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "mainImage",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "secondaryImage": {
+        "edit": {
+          "label": "Imagem secundária",
+          "description": "Imagem de trás (200x300)",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "secondaryImage",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "header": {
+        "edit": {
+          "label": "Cabeçalho",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "header",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "text": {
+        "edit": {
+          "label": "Texto",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "text",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "theme": {
+        "edit": {
+          "label": "Tema",
+          "description": "",
+          "placeholder": "",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "theme",
+          "searchable": false,
+          "sortable": false
+        }
+      }
+    },
+    "layouts": {
+      "list": [
+        "id",
+        "mainImage",
+        "secondaryImage",
+        "header"
+      ],
+      "edit": [
+        [
+          {
+            "name": "header",
+            "size": 12
+          }
+        ],
+        [
+          {
+            "name": "text",
+            "size": 12
+          }
+        ],
+        [
+          {
+            "name": "mainImage",
+            "size": 6
+          },
+          {
+            "name": "secondaryImage",
+            "size": 6
+          }
+        ],
+        [
+          {
+            "name": "theme",
+            "size": 12
+          }
+        ]
+      ]
+    },
+    "uid": "text.text-with-composed-image",
+    "isComponent": true
+  },
+  "type": "object",
+  "environment": null,
+  "tag": null
+}

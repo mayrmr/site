@@ -1,0 +1,147 @@
+.footer {
+  background: var(--color-purple-3);
+  padding-block: 45px;
+  color: white;
+}
+
+.container {
+  @media (min-width: 1001px) {
+    display: flex;
+    justify-content: space-between;
+  }
+
+  @media (max-width: 1000px) {
+    display: grid;
+    gap: 50px;
+    text-align: center;
+  }
+}
+
+.title {
+  margin-bottom: 30px;
+  font-weight: var(--font-light);
+  font-size: 22px;
+}
+
+.links {
+  display: grid;
+  margin-top: -10px;
+
+  @media (min-width: 1001px) {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 25px;
+  }
+}
+
+.text {
+  margin-top: 10px;
+  font-weight: var(--font-bold);
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
+.icons {
+  display: flex;
+  gap: 10px;
+
+  @media (max-width: 1000px) {
+    justify-content: center;
+  }
+}
+
+.iconWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: white;
+  width: 45px;
+  height: 45px;
+}
+
+.icon {
+  fill: var(--color-purple-3);
+}
+
+.bottomContainer {
+  padding-block: 15px;
+  font-size: 13px;
+
+  @media (min-width: 1001px) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+.bottomLeft {
+  display: flex;
+  align-items: center;
+  gap: 50px;
+}
+
+.logo {
+  width: 120px;
+  height: auto;
+  object-fit: contain;
+}
+
+.copyright {
+  color: var(--color-gray);
+
+  @media (max-width: 1000px) {
+    text-align: right;
+  }
+}
+
+.bottomRight {
+  @media (min-width: 1001px) {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+  }
+}
+
+.ratingsWrapper {
+  max-width: 180px;
+  max-height: 40px;
+  overflow: hidden;
+
+  @media (max-width: 1000px) {
+    margin-inline: auto;
+  }
+}
+
+.ratings {
+  margin: -20px 0 0 -20px;
+}
+
+.bottomLinks {
+  @media (max-width: 1000px) {
+    margin-block: 20px;
+    text-align: center;
+  }
+}
+
+.bottomLink {
+  display: inline-block;
+  color: var(--color-gray);
+  font-weight: var(--font-bold);
+
+  &:not(:first-child) {
+    position: relative;
+    padding-left: 30px;
+
+    &::before {
+      position: absolute;
+      top: 5px;
+      left: 13px;
+      opacity: 0.6;
+      border-radius: 50%;
+      background: var(--color-gray);
+      width: 4px;
+      height: 4px;
+      content: '';
+    }
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "kind": "collectionType",
+  "collectionName": "pages",
+  "info": {
+    "singularName": "page",
+    "pluralName": "pages",
+    "displayName": "Page",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "structure": {
+      "type": "component",
+      "repeatable": false,
+      "component": "general.structure",
+      "required": true
+    },
+    "sections": {
+      "type": "dynamiczone",
+      "components": [
+        "text.text-with-table-and-link",
+        "text.text-with-table-and-cards",
+        "text.text-with-steps",
+        "text.text-with-image",
+        "text.image-and-checklist",
+        "text.dark-text-with-steps",
+        "text.dark-text-with-button",
+        "post.post-grid",
+        "map.map",
+        "general.ratings",
+        "general.logos",
+        "post.featured-posts",
+        "general.faq",
+        "general.employees",
+        "general.books",
+        "cards.card-with-icon-grid",
+        "banners.centered-banner-with-links",
+        "banners.banner-with-links",
+        "banners.banner-with-custom-links",
+        "general.contact",
+        "text.text-with-composed-image",
+        "text.text-with-checklist",
+        "text.dark-text-with-image",
+        "text.centered-text-with-link",
+        "general.course-grid",
+        "post.dark-post-grid",
+        "text.simple-text",
+        "cards.card-with-image-grid",
+        "text.text-with-cards",
+        "form.generic-form",
+        "form.embedded-form"
+      ]
+    },
+    "slug": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    }
+  }
+}

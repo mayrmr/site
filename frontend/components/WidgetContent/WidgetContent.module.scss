@@ -1,0 +1,104 @@
+.wrapper {
+  position: fixed;
+  right: 0;
+  translate: 100%;
+  opacity: 0;
+  z-index: 2;
+  animation: toLeft 1s 3s forwards;
+  box-shadow: -5px 0 20px rgba(0, 0, 0, 0.3);
+  background: var(--color-dark);
+
+  @media (min-width: 1001px) {
+    top: min(300px, 25vh);
+    border-radius: 6px 0 0 6px;
+    padding: 30px;
+    max-width: 300px;
+  }
+
+  @media (max-width: 1000px) {
+    bottom: 0;
+    border-radius: 6px 0 0;
+    padding: 15px;
+    max-width: 280px;
+  }
+}
+
+.title {
+  color: var(--color-orange);
+  font-size: 22px;
+}
+
+.subtitle {
+  margin-bottom: 20px;
+  color: white;
+  font-size: 14px;
+}
+
+.counter {
+  display: flex;
+  gap: 7px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.counterNumber {
+  border-radius: 4px;
+  background: var(--color-primary);
+  padding: 10px 20px;
+  color: white;
+  font-weight: var(--font-bold);
+}
+
+.counterLabel {
+  margin-block: 2px -3px;
+  color: var(--color-light-gray-3);
+  font-size: 12px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 60px;
+  box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  background: var(--color-orange);
+  padding: 15px;
+  font-weight: var(--font-bold);
+
+  @media (min-width: 1001px) {
+    transition: 0.3s;
+
+    &:hover {
+      background: white;
+    }
+  }
+}
+
+.linkIcon {
+  fill: var(--color-dark);
+}
+
+.closeButton {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  padding: 9px;
+}
+
+.closeButtonIcon {
+  fill: var(--color-light-gray-3);
+  display: block;
+}
+
+@keyframes toLeft {
+  from {
+    translate: 100%;
+    opacity: 0;
+  }
+  to {
+    translate: none;
+    opacity: 1;
+  }
+}

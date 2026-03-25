@@ -1,0 +1,32 @@
+.wrapper {
+  display: grid;
+
+  @media (min-width: 1001px) {
+    grid-template-columns: 2fr 3fr;
+    align-items: center;
+    gap: 160px;
+  }
+
+  @media (max-width: 1000px) {
+    gap: 40px;
+  }
+}
+
+.image {
+  display: block;
+  box-shadow: 10px 10px 20px rgba(0, 0, 0, 0.1);
+  border-radius: 6px;
+  aspect-ratio: 2 / 3;
+  height: auto;
+  object-fit: cover;
+
+  &[data-primary='true'] {
+    margin-left: auto;
+    width: 65%;
+  }
+
+  &[data-primary='false'] {
+    margin: 0 -50px -200px 0;
+    width: 45%;
+  }
+}

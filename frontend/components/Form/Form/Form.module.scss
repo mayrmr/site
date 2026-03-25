@@ -1,0 +1,58 @@
+.grid {
+  display: grid;
+  gap: 10px;
+
+  @media (min-width: 1001px) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.gridItem {
+  @media (min-width: 1001px) {
+    &[data-large='true'] {
+      grid-column: span 2;
+    }
+  }
+}
+
+.button {
+  border-radius: 5px;
+  padding: 13px;
+  color: white;
+
+  &:disabled {
+    background: var(--color-gray);
+    pointer-events: none;
+  }
+
+  &:not(:disabled) {
+    background: var(--color-primary);
+  }
+
+  @media (min-width: 1001px) {
+    grid-column: span 2;
+    transition: 0.3s;
+    text-transform: uppercase;
+
+    &:hover {
+      background: var(--color-dark);
+    }
+  }
+}
+
+.message {
+  font-size: 14px;
+  white-space: pre-wrap;
+
+  &[data-type='error'] {
+    color: var(--color-orange);
+  }
+
+  &[data-type='success'] {
+    color: var(--color-green);
+  }
+
+  @media (min-width: 1001px) {
+    grid-column: span 2;
+  }
+}

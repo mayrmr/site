@@ -1,0 +1,38 @@
+{
+  "kind": "collectionType",
+  "collectionName": "forms",
+  "info": {
+    "singularName": "form",
+    "pluralName": "forms",
+    "displayName": "Form",
+    "description": ""
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "fields": {
+      "type": "dynamiczone",
+      "components": [
+        "form.form-file",
+        "form.form-input",
+        "form.form-select",
+        "form.form-text"
+      ],
+      "required": true
+    },
+    "type": {
+      "type": "string",
+      "required": true
+    },
+    "emails": {
+      "type": "text",
+      "required": false
+    },
+    "button": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

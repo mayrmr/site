@@ -1,0 +1,85 @@
+.wrapper {
+  margin-block: var(--section-spacing);
+}
+
+.item {
+  margin: auto;
+  border: 1px solid var(--color-light-gray-2);
+  border-radius: 6px;
+  background: var(--color-light-gray-1);
+  width: min(580px, 100%);
+
+  @media (min-width: 1001px) {
+    padding: 30px;
+  }
+
+  @media (max-width: 1000px) {
+    padding: 15px;
+  }
+}
+
+.itemHeader {
+  @media (min-width: 1001px) {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+  }
+
+  @media (max-width: 1000px) {
+    text-align: center;
+  }
+}
+
+.itemLogo {
+  border: 1px solid var(--color-light-gray-2);
+  border-radius: 5px;
+  background: white;
+  padding: 3px;
+  object-fit: contain;
+
+  @media (max-width: 1000px) {
+    margin-bottom: 15px;
+  }
+}
+
+.itemCompany {
+  font-weight: var(--font-bold);
+}
+
+.itemInstagram {
+  margin-top: 5px;
+  color: var(--color-gray);
+  font-size: 14px;
+}
+
+.itemFooter {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.itemInitials {
+  display: flex;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: var(--color-purple-2);
+  width: 35px;
+  height: 35px;
+  color: white;
+  font-weight: var(--font-bold);
+  font-size: 13px;
+}
+
+.itemUser {
+  color: var(--color-primary);
+  font-weight: var(--font-bold);
+  font-size: 13px;
+}
+
+.itemDate {
+  margin-top: 5px;
+  color: var(--color-gray);
+  font-size: 13px;
+}
